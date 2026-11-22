@@ -6,296 +6,560 @@
 <title>Loopwell Studio — Creative intelligence for modern brands</title>
 <meta name="description" content="Independent creative studio building integrated campaign systems for ambitious consumer brands: strategy, art direction, AI-assisted production and creative testing.">
 <meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <meta property="og:title" content="Loopwell Studio — Make your product matter.">
 <meta property="og:description" content="Campaign systems for ambitious consumer brands. Strategy-led, AI-assisted, campaign-minded.">
 <meta property="og:image" content="img/tam-wide.jpg">
 <style>
-:root{--bg:#0B0B0D;--bg2:#111114;--ink:#EDE7DD;--mute:#99938A;--dim:#77726A;--gold:#BDAE94;--gold2:#D9CCB4;--line:rgba(237,232,223,.12);--serif:"Manrope",Arial,sans-serif;--sans:"Manrope",Arial,sans-serif}
+:root{--bg:#0B0B0D;--bg2:#111114;--ink:#EDE7DD;--mute:#A09A90;--dim:#77726A;--gold:#BDAE94;--gold2:#E2D5BC;--lilac:#A89CFF;--line:rgba(237,232,223,.12);--sans:"Manrope",Arial,sans-serif;--serif:"Instrument Serif","Times New Roman",serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-section{padding:clamp(72px,10vw,130px) 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
-h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.06;letter-spacing:-.035em}
-h1{font-size:clamp(46px,8vw,112px)}h2{font-size:clamp(30px,4.4vw,58px);max-width:900px}h3{font-size:clamp(22px,2.4vw,30px)}
-em{font-style:italic;color:var(--gold2)}
-p.lead{color:var(--mute);font-size:clamp(16px,1.5vw,19px);max-width:640px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border:1px solid var(--gold);color:var(--ink);font-size:14px;letter-spacing:.08em;transition:.25s;cursor:pointer;background:none;font-family:var(--sans)}
-.btn:hover,.btn.solid{background:var(--gold);color:#0B0B0D}.btn.solid:hover{background:var(--gold2)}
+section{padding:clamp(80px,10vw,140px) 0;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--lilac),var(--gold))}
+h1,h2,h3{font-family:var(--sans);font-weight:300;line-height:1.05;letter-spacing:-.035em}
+h1{font-size:clamp(46px,7.4vw,106px)}h2{font-size:clamp(32px,4.8vw,66px);max-width:960px}h3{font-size:clamp(21px,2.2vw,28px);font-weight:400}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--gold2)}
+.grad{background:linear-gradient(100deg,var(--lilac),var(--gold2) 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--mute);font-size:clamp(16px,1.5vw,19px);max-width:660px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border:1px solid var(--gold);color:var(--ink);font-size:14px;letter-spacing:.08em;transition:.3s;cursor:pointer;background:none;font-family:var(--sans);border-radius:100px}
+.btn:hover{background:var(--gold);color:#0B0B0D}
+.btn.solid{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#0B0B0D;border-color:transparent;font-weight:600;box-shadow:0 10px 40px -10px rgba(168,156,255,.55)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px rgba(168,156,255,.8)}
 .btn.ghost{border-color:var(--line);color:var(--mute)}.btn.ghost:hover{border-color:var(--gold);color:var(--ink);background:none}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px}
+.rv{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+.js .rv{opacity:0;transform:translateY(28px)}.js .rv.in{opacity:1;transform:none}
 /* header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(11,11,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.nav img{height:36px;width:auto;mix-blend-mode:lighten}
+header.top{position:fixed;inset:0 0 auto 0;z-index:60;transition:.35s;border-bottom:1px solid transparent}
+header.top.sc{background:rgba(11,11,13,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:26px;width:auto}
+.brand span{font-size:13px;letter-spacing:.34em;font-weight:500}
+.brand small{display:block;font-size:9px;letter-spacing:.5em;color:var(--gold);margin-top:1px;font-weight:400}
 .nav ul{display:flex;gap:30px;list-style:none;font-size:13px;letter-spacing:.06em;color:var(--mute)}
 .nav ul a:hover{color:var(--ink)}
 .nav .btn{padding:10px 20px;font-size:13px}
-@media(max-width:980px){.nav ul{display:none}}
+@media(max-width:1020px){.nav ul{display:none}}
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;position:relative;overflow:hidden;border-top:0}
-.hero:before{content:"";position:absolute;right:-8%;top:50%;width:min(780px,70vw);aspect-ratio:2/1;transform:translateY(-50%);background:url(img/loop.jpg) center/cover;opacity:.55;mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
-.hero .wrap{position:relative}
+.hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 100px;overflow:hidden;isolation:isolate}
+.fx{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:56vw;height:56vw;max-width:760px;max-height:760px;right:-12%;top:-10%;background:radial-gradient(circle at 30% 30%,#A89CFF,rgba(168,156,255,0) 68%);animation:f1 16s ease-in-out infinite alternate}
+.b2{width:48vw;height:48vw;max-width:640px;max-height:640px;right:12%;bottom:-24%;background:radial-gradient(circle at 60% 40%,#D9C7A3,rgba(217,199,163,0) 66%);opacity:.55;animation:f2 19s ease-in-out infinite alternate}
+.b3{width:40vw;height:40vw;max-width:520px;max-height:520px;left:-12%;bottom:-14%;background:radial-gradient(circle,#4B3F7A,rgba(75,63,122,0) 70%);opacity:.7;animation:f1 22s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(-6%,8%) scale(1.15)}}@keyframes f2{to{transform:translate(8%,-10%) scale(.9)}}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;opacity:.55;mix-blend-mode:screen}
+.ribbon path{fill:none;stroke-width:1.2;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(11,11,13,.9))}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
-.tags{display:flex;gap:26px;flex-wrap:wrap;margin-top:56px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.tags span:before{content:"— ";color:var(--gold)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
+.chips span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border-radius:100px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.03)}
+.stack{position:relative;height:min(560px,62vw);perspective:1200px}
+.stack .t{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);transition:transform .5s}
+.stack .t img{width:100%;height:100%;object-fit:cover}
+.t1{width:56%;aspect-ratio:4/5;left:0;top:6%;transform:rotate(-6deg);animation:bob 9s ease-in-out infinite}
+.t2{width:52%;aspect-ratio:4/5;right:0;top:0;transform:rotate(5deg);animation:bob 11s ease-in-out infinite reverse}
+.t3{width:50%;aspect-ratio:1/1;right:10%;bottom:0;transform:rotate(-2deg);animation:bob 13s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.orb{position:absolute;left:44%;top:40%;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;z-index:3;transform:translate(-50%,-50%)}
+.orb img{width:56px}
+.scrollcue{position:absolute;left:50%;bottom:26px;font-size:11px;letter-spacing:.3em;color:var(--dim);transform:translateX(-50%)}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.stack{height:380px;margin-top:20px}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:linear-gradient(90deg,rgba(168,156,255,.06),transparent,rgba(189,174,148,.06))}
+.mq div{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:mq 34s linear infinite;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.mq b{color:var(--gold);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
 /* studio */
-.two{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:56px;border:1px solid var(--line)}
-.stats div{background:var(--bg);padding:26px 22px}.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);color:var(--gold2)}.stats small{color:var(--mute);font-size:13px}
-@media(max-width:620px){.stats{grid-template-columns:1fr}}
+.statement{font-size:clamp(30px,5.2vw,74px);line-height:1.04;max-width:1100px}
+.statement .d{color:#5a5650}.statement .l{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.pill{padding:34px 30px;position:relative;overflow:hidden;transition:.4s}
+.pill:hover{transform:translateY(-6px);border-color:rgba(168,156,255,.5)}
+.pill:before{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(168,156,255,.35),transparent 70%);filter:blur(24px)}
+.pill b{display:block;font-weight:300;font-size:clamp(44px,5vw,72px);letter-spacing:-.04em;line-height:1}
+.pill small{display:block;margin-top:14px;color:var(--mute);font-size:14px;position:relative}
+@media(max-width:820px){.three{grid-template-columns:1fr}}
+.studio-p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);margin-top:56px;color:var(--mute)}
+@media(max-width:820px){.studio-p{grid-template-columns:1fr}}
 /* work */
-.note{font-size:13px;color:var(--dim);max-width:720px;margin-top:20px}
-.case{margin-top:88px}
-.case header{position:static;background:none;backdrop-filter:none;border:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 30px;margin-bottom:22px}
-.case .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.case p{color:var(--mute);max-width:560px;font-size:15px;margin-top:8px}
-.g{display:grid;gap:14px}
-.g img{width:100%;height:100%;object-fit:cover;background:#151518}.g.w{grid-template-columns:1fr}
-.g.a{grid-template-columns:1fr 1fr 1fr}.g.b{grid-template-columns:1fr 1fr}.g.c{grid-template-columns:1fr 1fr}.g.e{grid-template-columns:1fr .8fr;align-items:start}.g.e img{height:auto}.g.f{grid-template-columns:1fr 1fr}.g.f img{height:auto}.g.d{grid-template-columns:2fr 1fr}.g.b img,.g.w img{height:auto}.g.d img{height:auto}.g.d{align-items:start}
-.g .tall{aspect-ratio:4/5}.g .wide{aspect-ratio:16/9}
-@media(max-width:760px){.g.a,.g.b,.g.c,.g.d,.g.e,.g.f{grid-template-columns:1fr}.g .tall,.g .wide{aspect-ratio:auto}}
-.cap{font-size:12px;color:var(--dim);margin-top:12px}
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
-.card{background:var(--bg);padding:clamp(26px,3vw,44px)}
-.card small{font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.card h3{margin:14px 0 18px}.card li{color:var(--mute);font-size:15px;margin:9px 0;list-style:none;padding-left:18px;position:relative}.card li:before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--gold)}
-@media(max-width:900px){.cards{grid-template-columns:1fr}}
-.layers{margin-top:56px;border-top:1px solid var(--line)}
-.layer{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.layer b{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:26px}.layer h3{font-size:24px}.layer p{color:var(--mute);font-size:15px}
-@media(max-width:760px){.layer{grid-template-columns:48px 1fr}.layer p{grid-column:2}}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;margin-top:56px}
-.step b{font-size:12px;letter-spacing:.2em;color:var(--gold)}.step h3{margin:10px 0 8px;font-size:26px}.step p{color:var(--mute);font-size:15px}
-@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.tab{font:inherit;font-size:13px;letter-spacing:.08em;padding:11px 20px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:.25s}
+.tab:hover{color:var(--ink);border-color:var(--gold)}
+.tab.on{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#0B0B0D;border-color:transparent;font-weight:600}
+.masonry{columns:3;column-gap:16px;margin-top:36px}
+.tile{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:16px;overflow:hidden;background:#151518;cursor:default}
+.tile img{width:100%;height:auto;transition:transform .8s}
+.tile:hover img{transform:scale(1.04)}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(5,5,6,.88));font-size:12px;letter-spacing:.06em;opacity:0;transform:translateY(8px);transition:.35s}
+.tile:hover figcaption{opacity:1;transform:none}
+.tile figcaption b{display:block;font-weight:600;font-size:13px}.tile figcaption span{color:var(--gold2)}
+.tile.h{display:none}
+@media(max-width:980px){.masonry{columns:2}}@media(max-width:560px){.masonry{columns:1}}
+@media(hover:none){.tile figcaption{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--dim);max-width:760px;margin-top:20px}
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.cap{padding:38px 32px;position:relative;overflow:hidden;transition:.45s;display:flex;flex-direction:column;min-height:520px}
+.cap:hover{transform:translateY(-8px);border-color:rgba(168,156,255,.55)}
+.cap .glow{position:absolute;width:300px;height:300px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(168,156,255,.4),transparent 70%);filter:blur(20px);transition:.5s}
+.cap:hover .glow{transform:scale(1.4)}
+.cap svg{width:46px;height:46px;stroke:var(--gold2);fill:none;stroke-width:1.2;position:relative}
+.cap small{font-size:11px;letter-spacing:.26em;color:var(--lilac);text-transform:uppercase;margin-top:28px;position:relative}
+.cap h3{margin:10px 0 22px;position:relative;font-size:clamp(26px,2.6vw,34px)}
+.cap ul{list-style:none;position:relative}
+.cap li{padding:11px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:12px;transition:.3s}
+.cap li:hover{color:var(--ink);padding-left:8px}
+.cap li:after{content:"↗";color:var(--gold);opacity:.6}
+.cap .out{margin-top:auto;padding-top:26px;position:relative;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cap .out span{display:block;color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none;margin-top:6px}
+@media(max-width:980px){.caps{grid-template-columns:1fr}.cap{min-height:0}}
+/* architecture */
+.arch{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:56px}
+.pnl{padding:clamp(24px,3vw,40px)}
+.pnl h3{font-size:20px;margin-bottom:6px}.pnl p.s{font-size:13px;color:var(--dim);margin-bottom:26px}
+.lay{display:grid;grid-template-columns:34px 1fr 54px;align-items:center;gap:14px;margin:14px 0}
+.lay i{font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.1em}
+.lay div{height:46px;border-radius:12px;display:flex;align-items:center;padding:0 16px;font-size:14px;background:linear-gradient(90deg,rgba(168,156,255,.35),rgba(189,174,148,.12));border:1px solid rgba(255,255,255,.08);width:var(--w);transition:width 1.2s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.js .lay div{width:30%}.js .in .lay div{width:var(--w)}
+.lay b{font-weight:500;text-align:right;font-size:18px}
+.bars{display:grid;gap:18px}
+.bar label{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px}
+.bar label b{color:var(--ink);font-weight:500}
+.bar div{height:12px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar div i{display:block;height:100%;width:var(--w);border-radius:12px;background:linear-gradient(90deg,#4B3F7A,var(--lilac));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.js .bar div i{width:0}.js .in .bar div i{width:var(--w)}
+.bar.us div i{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 24px rgba(226,213,188,.5)}
+.bar.us label{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.kpi{padding:24px 22px;text-align:left}.kpi b{display:block;font-weight:300;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em}.kpi small{color:var(--mute);font-size:13px}
+@media(max-width:980px){.arch{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
 /* engagements */
-.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.pk{border:1px solid var(--line);padding:clamp(26px,2.6vw,38px);display:flex;flex-direction:column;background:linear-gradient(180deg,#111114,#0B0B0D)}
-.pk.feat{border-color:var(--gold);background:linear-gradient(180deg,#17140f,#0B0B0D);position:relative}
-.pk.feat:before{content:"Recommended";position:absolute;top:-11px;left:26px;background:var(--gold);color:#0B0B0D;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px}
-.pk small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.pk h3{margin:12px 0 4px}.pk .for{color:var(--mute);font-size:14px;min-height:44px}
-.price{margin:22px 0 4px;font-family:var(--serif);font-size:clamp(38px,4vw,52px);color:var(--ink)}.price span{font-size:15px;color:var(--mute);font-family:var(--sans)}
+.rights{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px}
+.rights>span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.seg{display:inline-flex;padding:5px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.seg button{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);padding:10px 20px;border-radius:100px;cursor:pointer;transition:.25s}
+.seg button.on{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#0B0B0D;font-weight:600}
+.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.pk{padding:clamp(28px,2.8vw,40px);display:flex;flex-direction:column;position:relative;transition:.4s}
+.pk:hover{transform:translateY(-6px)}
+.pk.feat{border-color:rgba(226,213,188,.55);background:linear-gradient(170deg,rgba(168,156,255,.16),rgba(189,174,148,.06) 60%,transparent)}
+.pk.feat:before{content:"Recommended";position:absolute;top:-12px;left:28px;background:linear-gradient(100deg,var(--lilac),var(--gold2));color:#0B0B0D;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:100px;font-weight:700}
+.pk small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lilac)}
+.pk h3{margin:12px 0 6px;font-size:clamp(26px,2.6vw,34px)}.pk .for{color:var(--mute);font-size:14px;min-height:46px}
+.price{margin:24px 0 4px;font-size:clamp(42px,4.2vw,58px);font-weight:300;letter-spacing:-.04em}.price span{font-size:15px;color:var(--mute);letter-spacing:0}
 .per{font-size:13px;color:var(--gold2);margin-bottom:22px}
 .pk ul{list-style:none;border-top:1px solid var(--line);padding-top:18px;flex:1}
-.pk li{font-size:14px;color:var(--mute);padding:7px 0 7px 18px;position:relative}.pk li:before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:1px;background:var(--gold)}
+.pk li{font-size:14px;color:var(--mute);padding:7px 0 7px 22px;position:relative}.pk li:before{content:"";position:absolute;left:0;top:1.1em;width:10px;height:1px;background:var(--lilac)}
 .pk li b{color:var(--ink);font-weight:500}
 .pk .btn{margin-top:26px;justify-content:center}
 @media(max-width:980px){.eng{grid-template-columns:1fr}.pk .for{min-height:0}}
-.compare{margin-top:70px;border:1px solid var(--line)}
-.compare table{width:100%;border-collapse:collapse;font-size:14px}
-.compare th,.compare td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
-.compare th{font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.compare td{color:var(--mute)}.compare tr.us td{color:var(--ink);background:rgba(201,178,138,.07)}
-.scroll{overflow-x:auto}.compare table{min-width:680px}
 .addons{display:flex;gap:12px 36px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mute)}.addons b{color:var(--ink);font-weight:500}
-.seasonal{display:none;margin-top:40px;border:1px solid var(--gold);padding:18px 24px;font-size:14px;color:var(--ink);justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.seasonal{display:none;margin-top:36px;border:1px solid rgba(226,213,188,.5);border-radius:20px;padding:18px 24px;font-size:14px;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:linear-gradient(100deg,rgba(168,156,255,.14),transparent)}
 .seasonal.on{display:flex}
+.vs{margin-top:90px}
+.vs h3{font-size:clamp(26px,3.2vw,44px);max-width:760px}
+.vsg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.vsc{padding:28px 26px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.vsc small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.vsc b{display:block;font-weight:300;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;margin:12px 0 6px;color:#8d877d;text-decoration:line-through;text-decoration-color:rgba(168,156,255,.6);text-decoration-thickness:2px}
+.vsc p{font-size:14px;color:var(--mute)}
+.vsc.us{border-color:rgba(226,213,188,.6);background:linear-gradient(160deg,rgba(168,156,255,.2),rgba(189,174,148,.08));transform:scale(1.03);box-shadow:0 30px 80px -30px rgba(168,156,255,.6)}
+.vsc.us small{color:var(--gold2)}.vsc.us b{color:var(--ink);text-decoration:none}
+.vsc.us p{color:var(--ink)}
+@media(max-width:900px){.vsg{grid-template-columns:1fr}.vsc.us{transform:none}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.st{padding:30px 28px;position:relative;overflow:hidden;transition:.4s}
+.st:hover{transform:translateY(-6px);border-color:rgba(168,156,255,.5)}
+.st .n{font-size:64px;font-weight:200;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--lilac),transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st h3{margin:14px 0 10px;font-size:24px}.st p{color:var(--mute);font-size:14px}
+.st ul{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.st li{font-size:13px;color:var(--gold2);padding:3px 0}.st li:before{content:"→ ";color:var(--lilac)}
+.st .tag{position:absolute;top:22px;right:22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);padding:4px 10px;border-radius:100px;color:var(--mute)}
+@media(max-width:980px){.proc{grid-template-columns:1fr 1fr}}@media(max-width:600px){.proc{grid-template-columns:1fr}}
+.board{margin-top:64px;padding:clamp(16px,2.4vw,30px)}
+.bhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.bhead b{color:var(--ink);font-weight:500}
+.win{border-radius:14px;overflow:hidden;background:#0e0e11;border:1px solid rgba(255,255,255,.1)}
+.win .bar2{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;color:var(--mute);letter-spacing:.06em}
+.win .bar2 i{width:8px;height:8px;border-radius:50%;background:#3a3a40}.win .bar2 span{margin-left:8px}
+.win .body{position:relative}
+.win img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.win .panel{position:absolute;right:8px;top:8px;width:34%;background:rgba(14,14,17,.82);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 10px;font-size:10px;color:var(--mute);backdrop-filter:blur(6px)}
+.win .panel div{display:flex;justify-content:space-between;padding:2px 0}.win .panel b{color:var(--ink);font-weight:500}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;align-items:start}
+.fl{position:relative}.fl .im{border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#151518;position:relative}
+.fl img{width:100%;height:100%;object-fit:cover}
+.fl p{margin-top:10px;font-size:12px;color:var(--mute)}.fl p b{color:var(--ink);font-weight:500;margin-right:6px}
+.fl:not(:last-child):after{content:"→";position:absolute;right:-14px;top:42%;color:var(--gold);z-index:2;font-size:14px}
+.clay{filter:grayscale(1) contrast(1.15) brightness(.9)}
+.wire:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 14px)}
+.row2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.sw{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.sw i{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
+.fmt{display:flex;gap:12px;align-items:flex-end;margin-top:12px}
+.fmt div{text-align:center;font-size:11px;color:var(--mute)}.fmt img{object-fit:cover;border-radius:8px;margin-bottom:6px;border:1px solid rgba(255,255,255,.12)}
+.sub{padding:20px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.sub h4{font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.sub small{color:var(--dim);font-size:12px}
+.outs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.outs img{aspect-ratio:1;object-fit:cover;border-radius:8px}
+@media(max-width:900px){.wins{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.fl:after{display:none}.row2{grid-template-columns:1fr}}
+/* method */
+.meth{margin-top:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mb{text-align:left;font:inherit;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mute);padding:20px 24px;border-radius:16px;cursor:pointer;display:flex;gap:18px;align-items:center;transition:.3s}
+.mb b{font-weight:300;font-size:30px;letter-spacing:-.04em;color:var(--dim);transition:.3s;min-width:44px}
+.mb span{font-size:18px}
+.mb:hover{color:var(--ink)}
+.mb.on{background:linear-gradient(100deg,rgba(168,156,255,.2),rgba(189,174,148,.06));border-color:rgba(226,213,188,.5);color:var(--ink)}.mb.on b{color:var(--lilac)}
+.mdet{padding:clamp(28px,3vw,46px);position:relative;overflow:hidden;min-height:360px}
+.mdet:before{content:"";position:absolute;right:-20%;top:-30%;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(168,156,255,.3),transparent 70%);filter:blur(30px)}
+.mp{display:none;position:relative}.mp.on{display:block;animation:fi .6s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.mp h3{font-size:clamp(28px,3.2vw,44px);margin-bottom:12px}.mp>p{color:var(--mute);max-width:520px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.io div{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:14px;color:var(--mute)}
+.io b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:500}
+.lens{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}.lens span{font-size:12px;padding:7px 14px;border-radius:100px;border:1px solid var(--line);color:var(--gold2)}
+@media(max-width:900px){.meth{grid-template-columns:1fr}.io{grid-template-columns:1fr}}
 /* standard */
-.std{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
-.std h3{font-size:22px;margin-bottom:8px}.std p{color:var(--mute);font-size:14px}.std div{border-top:1px solid var(--gold);padding-top:18px}
-@media(max-width:900px){.std{grid-template-columns:1fr 1fr}}@media(max-width:520px){.std{grid-template-columns:1fr}}
+.std{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.std div{padding:36px 28px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.std div:last-child{border:0}
+.std i{font-family:var(--serif);font-size:50px;font-style:italic;color:var(--gold);line-height:1}
+.std h3{font-size:22px;margin:14px 0 8px}.std p{color:var(--mute);font-size:14px}
+@media(max-width:900px){.std{grid-template-columns:1fr 1fr}.std div{border-bottom:1px solid var(--line)}}@media(max-width:520px){.std{grid-template-columns:1fr}}
+.human{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.hm{padding:34px 32px}.hm h3{font-size:24px;margin-bottom:14px}
+.hm ul{list-style:none}.hm li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;gap:12px}
+.hm li:before{content:"◆";color:var(--lilac);font-size:8px;margin-top:7px}
+@media(max-width:820px){.human{grid-template-columns:1fr}}
 /* faq */
-details{border-bottom:1px solid var(--line);padding:22px 0}summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:clamp(19px,2vw,24px);display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--gold)}details[open] summary:after{content:"–"}
-details p{color:var(--mute);margin-top:14px;max-width:760px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:24px 0}summary{cursor:pointer;list-style:none;font-size:clamp(18px,2vw,24px);font-weight:300;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--lilac);font-size:26px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:14px;max-width:780px;font-size:15px}
 .faq{margin-top:48px;border-top:1px solid var(--line)}
+/* cta */
+.cta2{position:relative;overflow:hidden;border-radius:36px;padding:clamp(44px,7vw,100px) clamp(24px,5vw,70px);text-align:center;isolation:isolate;border:1px solid rgba(255,255,255,.12)}
+.cta2 .fx{border-radius:inherit}
+.cta2 .mono{width:min(300px,56vw);margin:0 auto 18px;filter:drop-shadow(0 0 40px rgba(168,156,255,.5));animation:bob 8s ease-in-out infinite}
+.cta2 h2{margin:0 auto;font-size:clamp(34px,5.6vw,80px)}
+.cta2 p{margin:22px auto 0;max-width:560px;color:var(--mute)}
+.quick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.quick input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:16px 24px;color:var(--ink);font:inherit;font-size:15px;min-width:min(380px,100%)}
+.quick input:focus{outline:0;border-color:var(--gold2)}
+.cta2 small{display:block;margin-top:16px;color:var(--dim);font-size:12px}
 /* form */
-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:48px;max-width:900px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;margin-top:48px;max-width:920px}
 form .full{grid-column:1/-1}label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 0;font:inherit;font-size:16px;border-radius:0}
 select option{background:#111114}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}textarea{min-height:110px;resize:vertical}
 @media(max-width:620px){form{grid-template-columns:1fr}}
 .fine{font-size:13px;color:var(--dim);margin-top:18px;max-width:640px}.fine a{color:var(--gold)}
 footer{padding:60px 0 40px;border-top:1px solid var(--line)}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot img{height:34px;margin-bottom:12px;mix-blend-mode:lighten}.foot p{font-size:13px;color:var(--dim)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot .brand{margin-bottom:12px}.foot p{font-size:13px;color:var(--dim)}
 .foot ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .sm{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;font-size:12px;color:var(--dim)}
-.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a href="#top" aria-label="Loopwell Studio"><img src="img/logo.png" alt="Loopwell Studio" width="227" height="36"></a>
-<ul><li><a href="#work">Selected work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#engagements">Engagements</a></li><li><a href="#method">Method</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Start a project</a></li></ul>
-<a class="btn" href="#contact">Let’s talk ↗</a></div></header>
+<script>document.documentElement.classList.add('js')</script>
+<header class="top" id="hd"><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Loopwell Studio"><img src="img/mono.png" alt="" width="59" height="26"><div><span>LOOPWELL</span><small>STUDIO</small></div></a>
+<ul><li><a href="#work">Selected work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#engagements">Engagements</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Start a project</a></li></ul>
+<a class="btn" href="#start">Let’s talk ↗</a></div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<svg class="ribbon" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#A89CFF" stop-opacity="0"/><stop offset=".5" stop-color="#E2D5BC"/><stop offset="1" stop-color="#A89CFF" stop-opacity="0"/></linearGradient></defs>
+<g stroke="url(#rg)" stroke-dasharray="6 14"><path d="M-50 560C250 420 420 700 720 520S1150 260 1450 420"/><path d="M-50 600C260 470 430 740 730 560S1160 300 1450 460" opacity=".7"/><path d="M-50 640C270 520 440 780 740 600S1170 340 1450 500" opacity=".45"/><path d="M-50 520C240 370 410 660 710 480S1140 220 1450 380" opacity=".5"/></g></svg>
+<div class="grain"></div><div class="vig"></div></div>
+<div class="wrap grid">
+<div>
 <div class="eyebrow">Creative intelligence for modern brands</div>
-<h1>Make your product <em>matter.</em></h1>
+<h1>Make your product <em class="grad">matter.</em></h1>
 <p class="lead">We build integrated campaign systems for ambitious consumer brands: one direction, every format, from the first image to the next iteration.</p>
-<div class="cta"><a class="btn solid" href="#contact">Start a project ↗</a><a class="btn ghost" href="#engagements">View engagements</a></div>
-<div class="tags"><span>Strategy-led</span><span>AI-assisted</span><span>Campaign-minded</span></div>
+<div class="cta"><a class="btn solid" href="#start">Get a free Creative Preview ↗</a><a class="btn ghost" href="#engagements">View engagements</a></div>
+<div class="chips"><span>Strategy-led</span><span>AI-assisted</span><span>Campaign-minded</span></div>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="t t1"><img src="img/vel-print.jpg" alt=""></div>
+<div class="t t2"><img src="img/tam-splash.jpg" alt=""></div>
+<div class="t t3"><img src="img/ver-c1.jpg" alt=""></div>
+<div class="orb glass"><img src="img/mono.png" alt=""></div>
 </div></div>
+<div class="scrollcue">SCROLL</div></div>
 
-<section id="studio"><div class="wrap two">
-<div><div class="eyebrow">01 / The studio</div><h2>One coordinated process. From first insight to final asset.</h2></div>
-<div><p class="lead" style="margin-top:0;color:var(--ink);font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.3">Not another content supplier. <em>A creative partner built around the campaign.</em></p>
-<p class="lead">Loopwell is an independent, technology-enabled studio that links strategy, visual direction and production. Technology accelerates the work; direction, taste and editorial control remain human.</p>
-<div class="stats"><div><b>25</b><small>coordinated assets in one Campaign System</small></div><div><b>48h</b><small>to a complimentary Creative Preview on your product</small></div><div><b>1</b><small>art direction across every format and channel</small></div></div></div>
+<div class="mq" aria-hidden="true"><div><span>Strategy <b>◆</b> Production <b>◆</b> Advertising <b>◆</b> Performance <b>◆</b></span><span>Strategy <b>◆</b> Production <b>◆</b> Advertising <b>◆</b> Performance <b>◆</b></span><span>Strategy <b>◆</b> Production <b>◆</b> Advertising <b>◆</b> Performance <b>◆</b></span><span>Strategy <b>◆</b> Production <b>◆</b> Advertising <b>◆</b> Performance <b>◆</b></span></div></div>
+
+<section id="studio"><div class="wrap">
+<div class="eyebrow rv">01 / The studio</div>
+<h2 class="statement rv"><span class="d">Not another content supplier.</span> <span class="l">A creative partner built around</span> <em class="grad">the campaign.</em></h2>
+<div class="three">
+<div class="pill glass rv"><b class="grad"><span data-n="25">25</span></b><small>coordinated assets in one Signature Campaign</small></div>
+<div class="pill glass rv"><b class="grad"><span data-n="48">48</span>h</b><small>to a complimentary Creative Preview on your own product</small></div>
+<div class="pill glass rv"><b class="grad">1</b><small>art direction across every format, channel and season</small></div>
+</div>
+<div class="studio-p rv"><p>Loopwell is an independent, technology-enabled studio that links strategy, visual direction and production into one system. Technology accelerates the work; taste, direction and editorial control stay human.</p><p>Every engagement starts from your product and your store, not from a template. We study what you sell, how you sell it and who you are talking to, then build the campaign around the decision your customer actually makes.</p></div>
 </div></section>
 
 <section id="work"><div class="wrap">
-<div class="eyebrow">02 / Selected work</div><h2>Visual worlds. <em>Commercial intent.</em></h2>
-<p class="note">Independent concept projects developed for fictional brands to demonstrate our direction, craft and campaign thinking. They are not commissioned client work and make no claim of commercial results. All brands, products and claims shown are invented.</p>
-
-<div class="case"><header><div><div class="tag">Concept · Sparkling botanical soda</div><h3>Tamarisk</h3></div><p>Colour-block still life, high-speed splash and a flavour system built to be recognised at thumb speed.</p></header>
-<div class="g f"><img src="img/tam-lineup.jpg" alt="Tamarisk flavour line-up still life" loading="lazy"><img src="img/tam-splash.jpg" alt="Tamarisk Blood Orange and Thyme splash advertising" loading="lazy"></div><div class="g w" style="margin-top:14px"><img src="img/tam-wide.jpg" alt="Tamarisk wide web banner advertising" loading="lazy"></div></div>
-
-<div class="case"><header><div><div class="tag">Concept · Skincare</div><h3>Velmora</h3></div><p>Sale banner, editorial print and a magazine spread: three formats from one barrier-science idea.</p></header>
-<div class="g e"><img src="img/vel-sale.jpg" alt="Velmora sale banner" loading="lazy"><img src="img/vel-print.jpg" alt="Velmora print advertisement" loading="lazy"></div><div class="g w" style="margin-top:14px"><img src="img/vel-spread.jpg" alt="Velmora editorial magazine spread" loading="lazy"></div></div>
-
-<div class="case"><header><div><div class="tag">Concept · Pet lifestyle</div><h3>Pawlier</h3></div><p>A typographic print ad, an announcement carousel and a product page that behave like one brand.</p></header>
-<div class="g b"><img src="img/paw-typo.jpg" alt="Pawlier typographic print advertisement" loading="lazy"><img src="img/paw-carousel.jpg" alt="Pawlier social announcement carousel" loading="lazy"></div>
-<div class="g w" style="margin-top:14px"><img src="img/paw-pdp.jpg" alt="Pawlier e-commerce product page on laptop and phone" loading="lazy"></div></div>
-
-<div class="case"><header><div><div class="tag">Concept · Fresh dog food</div><h3>Larder &amp; Lead</h3></div><p>Ingredient storytelling and a warm kitchen-table world for a subscription food brand.</p></header>
-<div class="g d"><img src="img/lar-box.jpg" alt="Larder and Lead subscription box lifestyle" loading="lazy"><img src="img/lar-burst.jpg" alt="Larder and Lead ingredient burst advertising" loading="lazy"></div></div>
-
-<div class="case"><header><div><div class="tag">Concepts · Functional drinks &amp; clean skincare</div><h3>Nutrava · Halvane · Verrane</h3></div><p>Social launch mockups, a quiet material flat lay and a typographic carousel system.</p></header>
-<div class="g w"><img src="img/nut-phones.jpg" alt="Nutrava social launch mockup" loading="lazy"></div><div class="g f" style="margin-top:14px"><img src="img/hal-flat.jpg" alt="Halvane serum flat lay" loading="lazy"><img src="img/ver-c5.jpg" alt="Verrane carousel slide" loading="lazy"></div>
-<p class="cap">Concept projects · fictional brands</p></div>
-</div></section>
+<div class="eyebrow rv">02 / Selected work</div><h2 class="rv">Our services, <em>shown</em> — not described.</h2>
+<p class="note rv">Independent concept projects developed for fictional brands to demonstrate our direction, craft and campaign thinking. They are not commissioned client work and make no claim of commercial results. All brands, products and claims shown are invented.</p>
+<div class="tabs rv" role="tablist">
+<button class="tab on" data-f="feat">Featured</button><button class="tab" data-f="launch">Launch &amp; sale campaigns</button><button class="tab" data-f="social">Social &amp; mockups</button><button class="tab" data-f="edit">Editorial &amp; still life</button><button class="tab" data-f="detail">Details &amp; textures</button></div>
+<div class="masonry" id="mas">
+<figure class="tile" data-c="launch feat"><img src="img/tam-splash.jpg" alt="Tamarisk splash advertisement" loading="lazy"><figcaption><b>Launch campaign</b><span>Tamarisk · concept</span></figcaption></figure>
+<figure class="tile" data-c="social feat"><img src="img/nut-phones.jpg" alt="Nutrava social launch mockup" loading="lazy"><figcaption><b>Social mockups</b><span>Nutrava · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch feat"><img src="img/vel-sale.jpg" alt="Velmora sale banner" loading="lazy"><figcaption><b>Sale campaign</b><span>Velmora · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit feat"><img src="img/lar-burst.jpg" alt="Larder and Lead ingredient burst" loading="lazy"><figcaption><b>Ingredient storytelling</b><span>Larder &amp; Lead · concept</span></figcaption></figure>
+<figure class="tile" data-c="social feat"><img src="img/ver-diagram.jpg" alt="Verrane infographic layout" loading="lazy"><figcaption><b>Layout system</b><span>Verrane · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit feat"><img src="img/vel-spread.jpg" alt="Velmora editorial spread" loading="lazy"><figcaption><b>Editorial</b><span>Velmora · concept</span></figcaption></figure>
+<figure class="tile" data-c="social feat"><img src="img/paw-pdp.jpg" alt="Pawlier product page" loading="lazy"><figcaption><b>Product page</b><span>Pawlier · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch feat"><img src="img/vel-print.jpg" alt="Velmora print advertisement" loading="lazy"><figcaption><b>Print advertising</b><span>Velmora · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit feat"><img src="img/tam-lineup.jpg" alt="Tamarisk flavour line-up" loading="lazy"><figcaption><b>Colour-block still life</b><span>Tamarisk · concept</span></figcaption></figure>
+<figure class="tile h" data-c="launch"><img src="img/tam-wide.jpg" alt="Tamarisk web banner" loading="lazy"><figcaption><b>Web banner</b><span>Tamarisk · concept</span></figcaption></figure>
+<figure class="tile h" data-c="launch"><img src="img/ver-ban.jpg" alt="Verrane launch banner" loading="lazy"><figcaption><b>Launch banner</b><span>Verrane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="launch"><img src="img/paw-typo.jpg" alt="Pawlier typographic ad" loading="lazy"><figcaption><b>Typographic print ad</b><span>Pawlier · concept</span></figcaption></figure>
+<figure class="tile h" data-c="social"><img src="img/paw-carousel.jpg" alt="Pawlier announcement carousel" loading="lazy"><figcaption><b>Announcement carousel</b><span>Pawlier · concept</span></figcaption></figure>
+<figure class="tile h" data-c="social"><img src="img/ver-c1.jpg" alt="Verrane carousel cover" loading="lazy"><figcaption><b>Carousel cover</b><span>Verrane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="social"><img src="img/ver-c3.jpg" alt="Verrane carousel grid slide" loading="lazy"><figcaption><b>Carousel · ingredient grid</b><span>Verrane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="social"><img src="img/ver-c5.jpg" alt="Verrane offer slide" loading="lazy"><figcaption><b>Carousel · offer slide</b><span>Verrane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="edit"><img src="img/lar-box.jpg" alt="Larder and Lead subscription box" loading="lazy"><figcaption><b>Lifestyle</b><span>Larder &amp; Lead · concept</span></figcaption></figure>
+<figure class="tile h" data-c="edit"><img src="img/hal-flat.jpg" alt="Halvane serum flat lay" loading="lazy"><figcaption><b>Material flat lay</b><span>Halvane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-splash.jpg" alt="Citrus splash detail" loading="lazy"><figcaption><b>Liquid detail</b><span>Tamarisk · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-gel.jpg" alt="Gel texture detail" loading="lazy" style="object-fit:cover"><figcaption><b>Gel texture</b><span>Velmora · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-swirl.jpg" alt="Cream swirl detail" loading="lazy"><figcaption><b>Cream swirl</b><span>Velmora · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-burst.jpg" alt="Ingredient burst detail" loading="lazy"><figcaption><b>Ingredient burst</b><span>Larder &amp; Lead · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-glass.jpg" alt="Serum and botanical detail" loading="lazy"><figcaption><b>Glass &amp; botanicals</b><span>Halvane · concept</span></figcaption></figure>
+<figure class="tile h" data-c="detail"><img src="img/d-cans.jpg" alt="Flavour cans detail" loading="lazy"><figcaption><b>Product detail</b><span>Tamarisk · concept</span></figcaption></figure>
+</div></div></section>
 
 <section id="capabilities"><div class="wrap">
-<div class="eyebrow">03 / Capabilities</div><h2>Three disciplines. <em>One campaign system.</em></h2>
-<div class="cards">
-<div class="card"><small>Think</small><h3>Creative Intelligence</h3><ul><li>Category and competitor research</li><li>Audience insight and positioning</li><li>Message hierarchy and territories</li><li>Concept and copy direction</li></ul></div>
-<div class="card"><small>Make</small><h3>Campaign Production</h3><ul><li>Product imagery and still life</li><li>AI-assisted production under art direction</li><li>Video and motion loops</li><li>CGI / 3D via specialist partners</li></ul></div>
-<div class="card"><small>Learn</small><h3>Campaign Intelligence</h3><ul><li>Asset matrix and format plan</li><li>Creative testing priorities</li><li>Performance interpretation</li><li>Iteration planning</li></ul></div>
+<div class="eyebrow rv">03 / Capabilities</div><h2 class="rv">Three disciplines. <em>One</em> campaign system.</h2>
+<p class="lead rv">Everything a product needs to be understood, desired and chosen — planned together, produced together, delivered together.</p>
+<div class="caps">
+<div class="cap glass rv"><div class="glow"></div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg><small>Think</small><h3>Creative Intelligence</h3>
+<ul><li>Category &amp; competitor research</li><li>Audience insight &amp; positioning</li><li>Message hierarchy &amp; territories</li><li>Concept &amp; copy direction</li></ul><div class="out">You receive<span>A creative strategy and campaign territories you can brief anyone with.</span></div></div>
+<div class="cap glass rv"><div class="glow"></div><svg viewBox="0 0 48 48"><path d="M8 34l16-24 16 24z"/><path d="M14 40h20"/><circle cx="24" cy="26" r="3"/></svg><small>Make</small><h3>Campaign Production</h3>
+<ul><li>Product imagery &amp; still life</li><li>AI-assisted production under art direction</li><li>Layouts, typography &amp; formats</li><li>Video and motion loops</li><li>3D / CGI via specialist partners</li></ul><div class="out">You receive<span>Ad-ready assets in every format your channels need, with a campaign book.</span></div></div>
+<div class="cap glass rv"><div class="glow"></div><svg viewBox="0 0 48 48"><path d="M6 40V8M6 40h36"/><path d="M12 32l9-10 7 6 12-16"/><circle cx="40" cy="12" r="2.5"/></svg><small>Learn</small><h3>Campaign Intelligence</h3>
+<ul><li>Asset matrix &amp; format plan</li><li>Creative testing priorities</li><li>Performance interpretation</li><li>Iteration planning</li></ul><div class="out">You receive<span>A testing plan and the next round, built on what your audience responds to.</span></div></div>
 </div></div></section>
 
 <section id="architecture"><div class="wrap">
-<div class="eyebrow">04 / Campaign architecture</div><h2>Every layer has a job. <em>Every asset has a reason.</em></h2>
-<div class="layers">
-<div class="layer"><b>01</b><h3>Brand perception</h3><p>Hero imagery and editorial worlds that establish taste and trust.</p></div>
-<div class="layer"><b>02</b><h3>Product communication</h3><p>Product pages, ingredient and benefit storytelling, comparison and how-to formats.</p></div>
-<div class="layer"><b>03</b><h3>Advertising</h3><p>Static and motion creative organised by angle: desirability, problem and solution, differentiation.</p></div>
-<div class="layer"><b>04</b><h3>Channel adaptation</h3><p>Stories, carousels, banners and storefront heroes derived from one master direction.</p></div>
-<div class="layer"><b>05</b><h3>Creative testing</h3><p>A structured plan for which variations to run, read and iterate.</p></div>
+<div class="eyebrow rv">04 / Campaign architecture</div><h2 class="rv">Every layer has a job. <em>Every asset</em> has a reason.</h2>
+<div class="arch">
+<div class="pnl glass rv"><h3>How one Signature Campaign is built</h3><p class="s">25 assets, five layers, one direction</p>
+<div class="lay"><i>01</i><div style="--w:100%">Brand perception · hero stills</div><b>6</b></div>
+<div class="lay"><i>02</i><div style="--w:92%">Product communication · product page</div><b>5</b></div>
+<div class="lay"><i>03</i><div style="--w:80%">Advertising · banners &amp; carousel</div><b>4</b></div>
+<div class="lay"><i>04</i><div style="--w:72%">Channel adaptation · stories &amp; storefront</div><b>5</b></div>
+<div class="lay"><i>05</i><div style="--w:60%">Creative testing · hooks &amp; motion</div><b>5</b></div></div>
+<div class="pnl glass rv"><h3>Cost per ready-to-run asset</h3><p class="s">Indicative market ranges vs Loopwell fixed fee</p>
+<div class="bars">
+<div class="bar"><label>Creator video incl. usage rights<b>$195–450</b></label><div><i style="--w:100%"></i></div></div>
+<div class="bar"><label>Performance agency retainer<b>$110–180</b></label><div><i style="--w:44%"></i></div></div>
+<div class="bar"><label>Freelancer stack: photo + design + copy<b>$80–140</b></label><div><i style="--w:32%"></i></div></div>
+<div class="bar us"><label>Loopwell Signature Campaign<b>$52</b></label><div><i style="--w:12%"></i></div></div></div>
+<p class="note" style="margin-top:24px">Planning model based on published market ranges (2026) and our fixed packages. Individual quotes vary.</p></div>
+</div>
+<div class="kpis">
+<div class="kpi glass rv"><b class="grad">48h</b><small>Creative Preview</small></div>
+<div class="kpi glass rv"><b class="grad">7 days</b><small>to a full campaign, delivered</small></div>
+<div class="kpi glass rv"><b class="grad">5</b><small>layers covered by one direction</small></div>
+<div class="kpi glass rv"><b class="grad">2</b><small>revision rounds included</small></div>
 </div></div></section>
 
 <section id="engagements"><div class="wrap">
-<div class="eyebrow">05 / Engagements</div><h2>Defined scope. <em>Published investment.</em></h2>
-<p class="lead">Each engagement is a fixed deliverable with a fixed fee, a stated cost per asset and a fixed delivery window. Every engagement begins with a complimentary Creative Preview on your own product.</p>
+<div class="eyebrow rv">05 / Engagements</div><h2 class="rv">Defined scope. <em>Published</em> investment.</h2>
+<p class="lead rv">Choose a one-time campaign, or a monthly creative engine. Every engagement has a fixed fee, a stated cost per asset and a fixed delivery window, and begins with a complimentary Creative Preview on your own product.</p>
 
-<div class="seasonal" id="seasonal"><span><b>Seasonal availability.</b> Black Friday / Cyber Monday Drops are accepted until Wednesday 25 November, limited to five brands.</span><a class="btn" href="#contact" data-need="Seasonal Drop">Reserve a place ↗</a></div>
+<div class="seasonal" id="seasonal"><span><b>Black Friday / Cyber Monday.</b> Launch Drops are accepted until Wednesday 25 November, limited to five brands.</span><a class="btn" href="#start" data-need="Launch Drop">Reserve a place ↗</a></div>
+
+<div class="rights rv"><span>Usage rights</span><div class="seg" id="seg"><button class="on" data-m="1" data-t="6 months">6 months</button><button data-m="1.2" data-t="12 months">12 months</button><button data-m="1.45" data-t="Unlimited">Unlimited</button></div></div>
 
 <div class="eng">
-<div class="pk"><small>Seasonal</small><h3>Seasonal Drop</h3><div class="for">A focused set of campaign assets for a sale, launch or holiday window.</div>
-<div class="price">$490 <span>one-time</span></div><div class="per">12 assets · approx. $41 per asset</div>
+<div class="pk glass rv"><small>One-time · focused</small><h3>Launch Drop</h3><div class="for">A sharp set of assets for a sale, product launch or holiday window.</div>
+<div class="price" data-base="590" data-n="12">$590 <span>one-time</span></div><div class="per">12 assets · <span class="pa">$49</span> per asset</div>
 <ul><li><b>3 banners</b> in advertising formats</li><li><b>4 stories</b> (9:16)</li><li><b>1 carousel</b> of 5 slides</li><li><b>2 hero stills</b></li><li><b>1 email header</b></li><li>Delivery within <b>72 hours</b></li></ul>
-<a class="btn" href="#contact" data-need="Seasonal Drop">Request a Drop ↗</a></div>
+<a class="btn" href="#start" data-need="Launch Drop">Request a Drop ↗</a></div>
 
-<div class="pk feat"><small>Core</small><h3>Campaign System</h3><div class="for">A complete, coordinated campaign for one product or range, ready to deploy.</div>
-<div class="price">$1,190 <span>one-time</span></div><div class="per">25 assets · approx. $48 per asset</div>
-<ul><li><b>6 hero stills</b> across 3 creative angles</li><li><b>3 stories</b> and <b>1 five-slide carousel</b></li><li><b>3 banners</b> in advertising formats</li><li><b>Storefront hero</b>, desktop and mobile</li><li><b>5 product-page images</b></li><li><b>1 cinematic motion loop</b></li><li>Two revision rounds · advertising usage rights included</li><li>Delivered in <b>7 days</b> as a campaign book</li></ul>
-<a class="btn solid" href="#contact" data-need="Campaign System">Commission a Campaign ↗</a></div>
+<div class="pk feat glass rv"><small>One-time · complete</small><h3>Signature Campaign</h3><div class="for">A complete, conversion-structured campaign for one product or range, ready to deploy.</div>
+<div class="price" data-base="1290" data-n="25">$1,290 <span>one-time</span></div><div class="per">25 assets · <span class="pa">$52</span> per asset</div>
+<ul><li><b>6 hero stills</b> across 3 creative angles</li><li><b>3 stories</b> and <b>1 five-slide carousel</b></li><li><b>3 banners</b> in advertising formats</li><li><b>Storefront hero</b>, desktop and mobile</li><li><b>5 product-page images</b></li><li><b>1 cinematic motion loop</b></li><li>Hooks and a creative testing plan</li><li>Two revision rounds · delivered in <b>7 days</b> as a campaign book</li></ul>
+<a class="btn solid" href="#start" data-need="Signature Campaign">Commission a Campaign ↗</a></div>
 
-<div class="pk"><small>Ongoing</small><h3>Creative Engine</h3><div class="for">A standing creative function: new assets and iteration on what performs, every week.</div>
-<div class="price">$2,490 <span>per month</span></div><div class="per">44 assets per month · approx. $57 per asset</div>
-<ul><li><b>40 assets + 4 motion loops</b> monthly</li><li><b>Weekly variations</b> of your best-performing creative</li><li>Monthly <b>creative performance review</b></li><li>Delivery within <b>72 hours</b></li><li>Limited to <b>four brands</b> at any time</li></ul>
-<a class="btn" href="#contact" data-need="Creative Engine">Discuss the Engine ↗</a></div>
+<div class="pk glass rv"><small>Monthly · ongoing</small><h3>The Loop</h3><div class="for">A standing creative function: new assets every month and iteration on what your audience responds to.</div>
+<div class="price">$2,490 <span>per month</span></div><div class="per">44 assets per month · $57 per asset</div>
+<ul><li><b>40 assets + 4 motion loops</b> every month</li><li><b>Weekly variations</b> of your best-performing creative</li><li>Monthly <b>creative performance review</b></li><li>Usage rights run while the plan is active</li><li>Delivery within <b>72 hours</b> · limited to <b>four brands</b></li></ul>
+<a class="btn" href="#start" data-need="The Loop (monthly)">Join The Loop ↗</a></div>
 </div>
-
+<p class="note rv" id="rn">Usage rights: 6 months of paid advertising use are included. Extend to 12 months or unlimited at any time; the price above updates for one-time engagements.</p>
 <div class="addons"><span><b>$90</b> · set of five hooks</span><span><b>$15</b> · additional format per asset</span><span><b>$149</b> · additional motion loop</span><span><b>+25%</b> · priority turnaround</span></div>
 
-<div class="compare scroll"><table>
-<tr><th>Option</th><th>Typical investment*</th><th>What it covers</th></tr>
-<tr><td>Individual creator video</td><td>$150–300 per video, plus 30–50% for advertising usage</td><td>One video; no art direction or format system</td></tr>
-<tr><td>Product photography day</td><td>$400–800 per day</td><td>20–60 edited images; no campaign or channel formats</td></tr>
-<tr><td>Performance creative agency</td><td>from $5,000–8,000 per month</td><td>Strategy and production, typically with larger minimums</td></tr>
-<tr class="us"><td>Loopwell Campaign System</td><td>$1,190 fixed</td><td>25 coordinated assets under one art direction, delivered in 7 days</td></tr>
-</table></div>
-<p class="note">*Indicative market ranges drawn from published agency and platform pricing guides, 2026. Individual quotes vary. Loopwell does not promise advertising returns; results depend on offer, budget and market.</p>
-<p class="note" style="margin-top:12px"><b style="color:var(--ink);font-weight:500">Assurance.</b> If the first delivery does not meet the approved brief, we rework it. If the revision still falls short, the second half of the fee is not due.</p>
+<div class="vs"><h3 class="rv">The whole campaign, <em>one</em> fee. Not five suppliers, six invoices and a month of waiting.</h3>
+<div class="vsg">
+<div class="vsc rv"><small>Freelancer stack</small><b>$2,000–3,500</b><p>Photographer, designer, copywriter and creator videos, briefed and coordinated by you. Typically 3–4 weeks.</p></div>
+<div class="vsc rv"><small>Performance agency</small><b>$5,000+/mo</b><p>Strategy and production with larger minimums and longer commitments.</p></div>
+<div class="vsc us rv"><small>Loopwell Signature Campaign</small><b>$1,290</b><p>25 coordinated assets under one art direction, strategy included, delivered in 7 days. Preview first, free.</p></div>
+</div>
+<p class="note rv">*Indicative market ranges drawn from published agency and platform pricing guides and our own estimates, 2026. Individual quotes vary. Loopwell does not promise advertising returns; results depend on offer, budget and market.</p>
+<p class="note rv" style="margin-top:12px"><b style="color:var(--ink);font-weight:500">Assurance.</b> If the first delivery does not meet the approved brief, we rework it. If the revision still falls short, the second half of the fee is not due.</p></div>
 </div></section>
 
-<section id="begin"><div class="wrap">
-<div class="eyebrow">06 / How we begin</div><h2>Evidence before commitment. <em>Your product, first.</em></h2>
-<div class="steps">
-<div class="step"><b>STEP 01</b><h3>Send your link</h3><p>A product page or store URL. No call, no lengthy form.</p></div>
-<div class="step"><b>STEP 02</b><h3>Creative Preview in 48 hours</h3><p>Three campaign stills on your product, five hooks and one script. Complimentary; a limited number are produced each week.</p></div>
-<div class="step"><b>STEP 03</b><h3>Approve the direction</h3><p>Select an engagement. A 50% deposit opens production; the brief is approved before anything is made.</p></div>
-<div class="step"><b>STEP 04</b><h3>Delivery</h3><p>Watermarked preview, balance, then final files and a campaign book.</p></div>
-<div class="step"><b>STEP 05</b><h3>Read and iterate</h3><p>We review which angles perform and plan the next round.</p></div>
-<div class="step"><b>STEP 06</b><h3>Move to the Engine</h3><p>Brands with winning angles can move to monthly production.</p></div>
-</div></div></section>
+<section id="process"><div class="wrap">
+<div class="eyebrow rv">06 / How we begin</div><h2 class="rv">From your link to <em>final delivery</em> — in six steps.</h2>
+<p class="lead rv">A transparent creative process: we study your product and store first, show you the direction, and only then produce.</p>
+<div class="proc">
+<div class="st glass rv"><span class="tag">Day 0</span><div class="n">01</div><h3>Brief &amp; product study</h3><p>You send a product page or store URL and a few lines on your goal. We study the product: shape, materials, claims, price, reviews.</p><ul><li>Product dossier</li><li>Goal &amp; offer defined</li></ul></div>
+<div class="st glass rv"><span class="tag">Day 0–1</span><div class="n">02</div><h3>Store &amp; market audit</h3><p>We read your store like a customer: first screen, product page, proof, friction. Then competitors, language and visual territory of the category.</p><ul><li>Store findings</li><li>Competitor map</li></ul></div>
+<div class="st glass rv"><span class="tag">Day 1</span><div class="n">03</div><h3>Direction</h3><p>Positioning, hooks and two or three visual territories. One of them becomes the master direction for every format.</p><ul><li>Territories &amp; moodboard</li><li>Asset matrix</li></ul></div>
+<div class="st glass rv"><span class="tag">48 hours</span><div class="n">04</div><h3>Creative Preview</h3><p>Three campaign stills on your product, five hooks and one script. Complimentary; you keep it whether or not we work together.</p><ul><li>3 stills · 5 hooks · 1 script</li></ul></div>
+<div class="st glass rv"><span class="tag">Days 2–6</span><div class="n">05</div><h3>Production &amp; refinement</h3><p>Master imagery, layouts, typography and formats under one art direction. Human editing for fidelity, text and detail. Two revision rounds.</p><ul><li>Watermarked preview</li><li>Revisions</li></ul></div>
+<div class="st glass rv"><span class="tag">Day 7</span><div class="n">06</div><h3>Delivery &amp; next round</h3><p>Final files in every format plus a campaign book with the testing plan. Then we read what works and plan the next round.</p><ul><li>Final files + campaign book</li><li>Testing plan</li></ul></div>
+</div>
+
+<div class="board glass rv"><div class="bhead"><span><b>Inside the process</b> · from brief to campaign</span><span>Concept project · Verrane · fictional brand</span></div>
+<div class="wins">
+<div class="win"><div class="bar2"><i></i><i></i><i></i><span>01 · Structure</span></div><div class="body"><img class="clay" src="img/ver-diagram.jpg" alt="Layout structure"><div class="panel"><div><span>Grid</span><b>4 × 5</b></div><div><span>Hierarchy</span><b>3 levels</b></div><div><span>Formats</span><b>9</b></div></div></div></div>
+<div class="win"><div class="bar2"><i></i><i></i><i></i><span>02 · Look development</span></div><div class="body"><img src="img/d-cans.jpg" alt="Look development"><div class="panel"><div><span>Palette</span><b>5 tones</b></div><div><span>Light</span><b>Soft key</b></div><div><span>Texture</span><b>Matte</b></div></div></div></div>
+<div class="win"><div class="bar2"><i></i><i></i><i></i><span>03 · Composite &amp; layout</span></div><div class="body"><img src="img/ver-c1.jpg" alt="Composite and layout"><div class="panel"><div><span>Colours</span><b>5</b></div><div><span>Type</span><b>2 families</b></div><div><span>Export</span><b>4 ratios</b></div></div></div></div>
+</div>
+<div class="flow">
+<div class="fl"><div class="im wire"><img class="clay" src="img/hal-flat.jpg" alt=""></div><p><b>01</b>Brief &amp; structure</p></div>
+<div class="fl"><div class="im"><img src="img/vel-print.jpg" alt=""></div><p><b>02</b>Master imagery</p></div>
+<div class="fl"><div class="im"><img src="img/ver-c3.jpg" alt=""></div><p><b>03</b>Layout &amp; type</p></div>
+<div class="fl"><div class="im"><img src="img/vel-sale.jpg" alt=""></div><p><b>04</b>Final campaign</p></div>
+</div>
+<div class="row2">
+<div class="sub"><h4>Render outputs</h4><small>Details cropped from final assets</small><div class="outs"><img src="img/d-splash.jpg" alt=""><img src="img/d-gel.jpg" alt=""><img src="img/d-swirl.jpg" alt=""><img src="img/d-burst.jpg" alt=""></div></div>
+<div class="sub"><h4>Palette &amp; social formats</h4><small>One direction, every ratio</small><div class="sw"><i style="background:#12403B"></i><i style="background:#E8643C"></i><i style="background:#F3EBD3"></i><i style="background:#CFE3D6"></i><i style="background:#0B0B0D"></i></div>
+<div class="fmt"><div><img src="img/ver-c1.jpg" alt="" style="width:38px;height:68px;object-position:center 20%"><span>9:16</span></div><div><img src="img/ver-c1.jpg" alt="" style="width:54px;height:68px;object-position:center 20%"><span>4:5</span></div><div><img src="img/ver-c1.jpg" alt="" style="width:68px;height:68px"><span>1:1</span></div><div><img src="img/ver-ban.jpg" alt="" style="width:120px;height:68px"><span>16:9</span></div></div></div>
+</div></div>
+</div></section>
 
 <section id="method"><div class="wrap">
-<div class="eyebrow">07 / The Loopwell method</div><h2>From first insight to <em>the next iteration.</em></h2>
-<div class="steps">
-<div class="step"><b>01</b><h3>Discover</h3><p>Category, competitors, customer language and the brand’s real strengths.</p></div>
-<div class="step"><b>02</b><h3>Define</h3><p>Positioning, territories and the asset matrix.</p></div>
-<div class="step"><b>03</b><h3>Build</h3><p>Master imagery and layouts under single art direction.</p></div>
-<div class="step"><b>04</b><h3>Refine</h3><p>Human editing for fidelity, typography and detail.</p></div>
-<div class="step"><b>05</b><h3>Deploy</h3><p>Formats prepared per channel with a testing plan.</p></div>
-<div class="step"><b>06</b><h3>Evolve</h3><p>Performance read-outs feed the next round.</p></div>
-</div></div></section>
+<div class="eyebrow rv">07 / The Loopwell method</div><h2 class="rv">From first insight to <em>the next iteration.</em></h2>
+<p class="lead rv">Six phases, each with a defined input and output — and one question behind every asset: does it help someone choose?</p>
+<div class="meth">
+<div class="mlist" id="ml">
+<button class="mb on" data-i="0"><b>01</b><span>Discover</span></button>
+<button class="mb" data-i="1"><b>02</b><span>Define</span></button>
+<button class="mb" data-i="2"><b>03</b><span>Design</span></button>
+<button class="mb" data-i="3"><b>04</b><span>Refine</span></button>
+<button class="mb" data-i="4"><b>05</b><span>Deploy</span></button>
+<button class="mb" data-i="5"><b>06</b><span>Evolve</span></button></div>
+<div class="mdet glass" id="md">
+<div class="mp on"><h3>Discover</h3><p>Category, competitors, customer language and the real strengths of your product. We read reviews, search results and competitor ads before drawing anything.</p><div class="io"><div><b>Input</b>Product link, store, goal</div><div><b>Output</b>Product dossier &amp; competitor map</div></div><div class="lens"><span>Customer language</span><span>Category codes</span><span>Proof points</span></div></div>
+<div class="mp"><h3>Define</h3><p>Positioning, hooks and visual territories. We decide what the campaign says first, what it proves, and what it asks the customer to do.</p><div class="io"><div><b>Input</b>Dossier &amp; map</div><div><b>Output</b>Territories, hooks, asset matrix</div></div><div class="lens"><span>Offer clarity</span><span>Hook angles</span><span>Message hierarchy</span></div></div>
+<div class="mp"><h3>Design</h3><p>Master imagery, layouts and typography built under a single art direction, so a banner, a story and a product page look like one brand.</p><div class="io"><div><b>Input</b>Approved territory</div><div><b>Output</b>Master visuals &amp; layout system</div></div><div class="lens"><span>Art direction</span><span>Type system</span><span>Format-fit composition</span></div></div>
+<div class="mp"><h3>Refine</h3><p>Human editing for product fidelity, typography, text inside images and detail. Nothing leaves the studio without a person checking it.</p><div class="io"><div><b>Input</b>Draft assets</div><div><b>Output</b>Approved, production-ready files</div></div><div class="lens"><span>Product accuracy</span><span>Copy proof</span><span>Brand fit</span></div></div>
+<div class="mp"><h3>Deploy</h3><p>Every asset prepared for its channel, with a testing plan: which variations to run first and how to read them.</p><div class="io"><div><b>Input</b>Approved files</div><div><b>Output</b>Channel formats &amp; testing plan</div></div><div class="lens"><span>Ad formats</span><span>Storefront</span><span>Email</span></div></div>
+<div class="mp"><h3>Evolve</h3><p>Performance read-outs feed the next round. Winning angles become the next brief; weak ones are retired, not repeated.</p><div class="io"><div><b>Input</b>Your performance data</div><div><b>Output</b>Next round or monthly Loop</div></div><div class="lens"><span>Iteration</span><span>Winning angles</span><span>Fatigue control</span></div></div>
+</div></div></div></section>
 
 <section><div class="wrap">
-<div class="eyebrow">08 / The Loopwell standard</div><h2>Technology accelerates. <em>Human direction</em> defines the work.</h2>
-<div class="std">
-<div><h3>Product fidelity</h3><p>Your product is represented accurately: shape, label, colour and claims.</p></div>
-<div><h3>Creative consistency</h3><p>One direction across every format, not a collection of one-off files.</p></div>
-<div><h3>Delivery discipline</h3><p>Fixed scope, fixed fee and fixed delivery windows.</p></div>
-<div><h3>Performance honesty</h3><p>We interpret results as they are. No guaranteed outcomes, no invented proof.</p></div>
+<div class="eyebrow rv">08 / The Loopwell standard</div><h2 class="rv">Made by people. <em>Accelerated</em> by machines.</h2>
+<p class="lead rv">Our process is AI-assisted. Our judgement is not. Every campaign is directed, edited and approved by people at the studio, from the first territory to the last pixel.</p>
+<div class="std rv">
+<div><i>i.</i><h3>Product fidelity</h3><p>Your product is represented accurately: shape, label, colour and claims.</p></div>
+<div><i>ii.</i><h3>Creative consistency</h3><p>One direction across every format, not a collection of one-off files.</p></div>
+<div><i>iii.</i><h3>Delivery discipline</h3><p>Fixed scope, fixed fee and fixed delivery windows.</p></div>
+<div><i>iv.</i><h3>Performance honesty</h3><p>We interpret results as they are. No guaranteed outcomes, no invented proof.</p></div>
 </div>
-<p class="note" style="margin-top:34px">Disclosure: our production is AI-assisted. We label realistic AI-generated media where platforms require it and review every asset, including all text within images, before delivery.</p>
+<div class="human">
+<div class="hm glass rv"><h3>Human craft</h3><ul><li>Strategy, positioning and creative direction</li><li>Art direction and composition decisions</li><li>Typography, layout and copy</li><li>Editing, retouching and quality control</li></ul></div>
+<div class="hm glass rv"><h3>Machine speed</h3><ul><li>Generative image and motion models, under direction</li><li>Variation at scale for testing</li><li>3D / CGI through specialist partners</li><li>Format adaptation across channels</li></ul></div>
+</div>
+<p class="note rv" style="margin-top:30px">Disclosure: our production is AI-assisted. We label realistic AI-generated media where platforms require it and review every asset, including all text within images, before delivery.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
-<div class="eyebrow">09 / Questions</div><h2>Before you <em>commission.</em></h2>
-<div class="faq">
-<details><summary>Are your packages fixed or customised?</summary><p>The scope and fee of each engagement are fixed and published. If your brief needs something different, such as additional products, formats or markets, we price it as an extension in writing before work starts.</p></details>
-<details><summary>What do I receive in the complimentary Creative Preview?</summary><p>Three campaign stills on your own product, five advertising hooks and one script, delivered within 48 hours. The preview remains yours whether or not we work together.</p></details>
-<details><summary>Do the assets include advertising rights?</summary><p>Yes. Advertising usage rights for the delivered assets are included in the Campaign System and the Creative Engine.</p></details>
+<div class="eyebrow rv">09 / Questions</div><h2 class="rv">Before you <em>commission.</em></h2>
+<div class="faq rv">
+<details><summary>Can the scope be tailored to my brand?</summary><p>Yes. Start with a Launch Drop or a Signature Campaign, then scale: add products, formats, markets or motion as modular extensions, priced in writing before work begins. Brands that find winning angles usually move to The Loop.</p></details>
+<details><summary>How do usage rights work?</summary><p>Rights are scalable. Six months of paid advertising use are included; you can extend to 12 months or choose unlimited use, which has no end date until you decide otherwise. For The Loop, rights run for as long as the plan is active.</p></details>
+<details><summary>What do I receive in the complimentary Creative Preview?</summary><p>Three campaign stills on your own product, five advertising hooks and one script, within 48 hours. The preview is yours to keep whether or not we work together.</p></details>
+<details><summary>Will this help me sell more?</summary><p>Every asset is built to convert: a clear hook, visible proof, an unmistakable offer and the right format for the channel. Brands typically use the system to test several angles quickly and scale the ones that work. We do not guarantee sales; results depend on your offer, price, budget and audience, and we report them honestly.</p></details>
 <details><summary>Is the work created with AI?</summary><p>Production is AI-assisted and directed by people. Product fidelity, typography and every final file are reviewed by hand. We advise you on platform labelling requirements for AI-generated media.</p></details>
-<details><summary>Do you guarantee sales or advertising returns?</summary><p>No. We guarantee the deliverables and the standard of the work. Commercial results depend on your offer, price, budget and audience, and we report them honestly.</p></details>
-<details><summary>How does payment work?</summary><p>Campaign System and Seasonal Drop: 50% to begin, 50% on delivery of final files. Creative Engine: monthly, in advance. Invoiced in USD; card or PayPal.</p></details>
-<details><summary>Are the brands in your portfolio real clients?</summary><p>No. The portfolio presents independent concept projects for fictional brands, labelled as such. Client work will be published only with the client’s written permission.</p></details>
+<details><summary>How does payment work?</summary><p>Launch Drop and Signature Campaign: 50% to begin, 50% on delivery of final files. The Loop: monthly, in advance. Invoiced in USD; card or PayPal.</p></details>
+<details><summary>Is there a partner rate if you feature our campaign?</summary><p>Yes. Brands that allow us to feature their campaign in our portfolio receive 10–20% off the engagement, subject to your written approval of what is shown.</p></details>
 </div></div></section>
 
-<section><div class="wrap two" style="align-items:center">
-<div><div class="eyebrow">10 / Start a conversation</div><h2>Build a campaign <em>with purpose.</em></h2></div>
-<div><p class="lead" style="margin-top:0">Share a product link and we will return a complimentary Creative Preview within 48 hours.</p><div class="cta" style="margin-top:30px;display:flex"><a class="btn solid" href="#contact">Tell us what you’re building ↗</a></div></div>
-</div></section>
+<section id="start"><div class="wrap">
+<div class="cta2"><div class="fx"><div class="blob b1"></div><div class="blob b3"></div><div class="grain"></div></div>
+<img class="mono" src="img/mono.png" alt="Loopwell infinity monogram">
+<div class="eyebrow" style="justify-content:center">10 / Start a conversation</div>
+<h2>Build a campaign <em class="grad">with purpose.</em></h2>
+<p>Drop your product link. In 48 hours you receive a complimentary Creative Preview: three stills, five hooks and one script.</p>
+<div class="quick"><input id="ql" placeholder="https://your-store.com/product" aria-label="Product link" autocomplete="url"><a class="btn solid" href="#contact" id="qb">Get my free Preview ↗</a></div>
+<small>No call needed · limited previews each week · yours to keep</small>
+</div></div></section>
 
-<section id="contact"><div class="wrap">
-<div class="eyebrow">11 / Start a project</div><h2>Let’s make something <em>matter.</em></h2>
+<section id="contact" style="padding-top:0"><div class="wrap">
+<div class="eyebrow rv">11 / Start a project</div><h2 class="rv">Let’s make something <em>matter.</em></h2>
 <form id="f" onsubmit="return send(event)">
 <div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
 <div><label for="e">Work email</label><input id="e" type="email" required autocomplete="email"></div>
 <div><label for="c">Brand / company</label><input id="c" required autocomplete="organization"></div>
 <div><label for="w">Website</label><input id="w" placeholder="https://" autocomplete="url"></div>
 <div><label for="i">Industry</label><select id="i"><option>Beauty &amp; skincare</option><option>Sports &amp; wellness</option><option>Food &amp; beverage</option><option>Pet</option><option>Fashion &amp; accessories</option><option>Home &amp; lifestyle</option><option>Other consumer brand</option></select></div>
-<div><label for="d">Engagement</label><select id="d"><option>Creative Preview (complimentary)</option><option>Seasonal Drop</option><option>Campaign System</option><option>Creative Engine</option><option>Not sure yet</option></select></div>
+<div><label for="d">Engagement</label><select id="d"><option>Creative Preview (complimentary)</option><option>Launch Drop</option><option>Signature Campaign</option><option>The Loop (monthly)</option><option>Not sure yet</option></select></div>
+<div><label for="r">Usage rights</label><select id="r"><option>6 months (included)</option><option>12 months</option><option>Unlimited</option><option>Not sure yet</option></select></div>
 <div><label for="t">Desired timeline</label><select id="t"><option>As soon as possible</option><option>Within 30 days</option><option>1–3 months</option><option>Flexible</option></select></div>
-<div><label for="b">Indicative budget</label><select id="b"><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$3,000</option><option>$3,000+</option><option>To be discussed</option></select></div>
+<div><label for="b">Indicative budget</label><select id="b"><option>Under $600</option><option>$600–$1,500</option><option>$1,500–$3,000</option><option>$3,000+</option><option>To be discussed</option></select></div>
 <div class="full"><label for="p">Project description or product link</label><textarea id="p"></textarea></div>
 <div class="full"><button class="btn solid" type="submit">Prepare inquiry ↗</button><p class="fine">Submitting opens a prefilled email draft to <a href="mailto:hello@loopwellstudio.com">hello@loopwellstudio.com</a>. Nothing is stored on this site. We reply within one business day.</p></div>
 </form></div></section>
 </main>
 
 <footer><div class="wrap">
-<div class="foot"><div><img src="img/logo.png" alt="Loopwell Studio" width="214" height="34"><p>Creative production. Campaign systems.</p></div>
-<ul><li><a href="#work">Selected work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#engagements">Engagements</a></li><li><a href="#method">Method</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+<div class="foot"><div><a class="brand" href="#top"><img src="img/mono.png" alt="" width="59" height="26"><div><span>LOOPWELL</span><small>STUDIO</small></div></a><p>Creative production. Campaign systems.</p></div>
+<ul><li><a href="#work">Selected work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#engagements">Engagements</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
 <div class="sm"><span>© Loopwell Studio. All rights reserved.</span><span>Independent studio · Milan / Worldwide</span></div>
 </div></footer>
 
 <script>
 (function(){
-var s=document.getElementById('seasonal');
-if(s&&new Date()<new Date('2026-11-26T00:00:00+01:00'))s.classList.add('on');
-document.querySelectorAll('[data-need]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById('d');for(var i=0;i<d.options.length;i++)if(d.options[i].text===a.dataset.need)d.selectedIndex=i;});});
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+var hd=$('#hd');function sc(){hd.classList.toggle('sc',scrollY>30)}sc();addEventListener('scroll',sc,{passive:true});
+/* reveal */
+var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+$$('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+/* seasonal banner */
+var s=$('#seasonal');if(s&&new Date()<new Date('2026-11-26T00:00:00+01:00'))s.classList.add('on');
+/* package preselect */
+$$('[data-need]').forEach(function(a){a.addEventListener('click',function(){var d=$('#d');for(var i=0;i<d.options.length;i++)if(d.options[i].text===a.dataset.need)d.selectedIndex=i;});});
+/* work filter */
+var cur='feat';function filt(f){cur=f;$$('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.f===f)});$$('.tile').forEach(function(t){t.classList.toggle('h',t.dataset.c.split(' ').indexOf(f)<0)})}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){filt(t.dataset.f)})});filt('feat');
+/* rights pricing */
+var rn={'6 months':'Usage rights: 6 months of paid advertising use are included.','12 months':'Usage rights: 12 months of paid advertising use (+20%).','Unlimited':'Usage rights: unlimited use with no end date (+45%).'};
+$$('#seg button').forEach(function(b){b.addEventListener('click',function(){$$('#seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var m=parseFloat(b.dataset.m);
+$$('.price[data-base]').forEach(function(p){var v=Math.round(parseInt(p.dataset.base,10)*m/10)*10;p.firstChild.nodeValue='$'+v.toLocaleString('en-US')+' ';p.nextElementSibling.querySelector('.pa').textContent='$'+Math.round(v/parseInt(p.dataset.n,10))});
+$('#rn').textContent=rn[b.dataset.t]+' The Loop includes rights while the plan is active.';
+var r=$('#r');for(var i=0;i<r.options.length;i++)if(r.options[i].text.indexOf(b.dataset.t)===0)r.selectedIndex=i;})});
+/* method tabs */
+$$('.mb').forEach(function(b){b.addEventListener('click',function(){$$('.mb').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('.mp').forEach(function(p,i){p.classList.toggle('on',i==b.dataset.i)})})});
+/* quick cta */
+$('#qb').addEventListener('click',function(){var v=$('#ql').value.trim();if(v)$('#p').value=v;$('#w').value=v})
+/* tilt */
+$$('.pill,.pk,.st,.cap').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='translateY(-6px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform=''})});
 })();
 function send(ev){ev.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
 var sub='Project inquiry — '+g('c');
-var body=['Name: '+g('n'),'Email: '+g('e'),'Brand: '+g('c'),'Website: '+g('w'),'Industry: '+g('i'),'Engagement: '+g('d'),'Timeline: '+g('t'),'Budget: '+g('b'),'','Project:',g('p')].join('\n');
+var body=['Name: '+g('n'),'Email: '+g('e'),'Brand: '+g('c'),'Website: '+g('w'),'Industry: '+g('i'),'Engagement: '+g('d'),'Usage rights: '+g('r'),'Timeline: '+g('t'),'Budget: '+g('b'),'','Project:',g('p')].join('\n');
 location.href='mailto:hello@loopwellstudio.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);return false}
 </script>
 </body></html>
