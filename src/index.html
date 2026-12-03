@@ -63,6 +63,14 @@ header.top.sc{background:rgba(11,11,13,.66);backdrop-filter:blur(16px);-webkit-b
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
 .chips span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border-radius:100px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.03)}
+.reel{position:relative;justify-self:end;width:min(100%,480px);aspect-ratio:1170/1530;border-radius:22px;overflow:hidden;background:#101014;box-shadow:0 50px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}
+.reel .frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;animation:reel 25s infinite}
+.reel .frames img:nth-child(2){animation-delay:5s}.reel .frames img:nth-child(3){animation-delay:10s}.reel .frames img:nth-child(4){animation-delay:15s}.reel .frames img:nth-child(5){animation-delay:20s}
+@keyframes reel{0%{opacity:0;transform:scale(1.035)}3%{opacity:1}20%{opacity:1}23%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.reel-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(5,5,6,.8));font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.reel-cap b{color:var(--ink);font-weight:500}
+@media(max-width:900px){.reel{justify-self:center;margin-top:28px;width:min(100%,420px)}}
+@media(prefers-reduced-motion:reduce){.reel .frames img{animation:none}.reel .frames img:first-child{opacity:1}}
 .stack{position:relative;height:min(560px,62vw);perspective:1200px}
 .stack .t{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);transition:transform .5s}
 .stack .t img{width:100%;height:100%;object-fit:cover}
@@ -187,6 +195,31 @@ header.top.sc{background:rgba(11,11,13,.66);backdrop-filter:blur(16px);-webkit-b
 .st li{font-size:13px;color:var(--gold2);padding:3px 0}.st li:before{content:"→ ";color:var(--lilac)}
 .st .tag{position:absolute;top:22px;right:22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);padding:4px 10px;border-radius:100px;color:var(--mute)}
 @media(max-width:980px){.proc{grid-template-columns:1fr 1fr}}@media(max-width:600px){.proc{grid-template-columns:1fr}}
+.case{margin-top:72px;padding:clamp(18px,3vw,40px);border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line)}
+.case-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.case-head b{color:var(--ink);font-weight:500}
+.case-hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(20px,3vw,44px);align-items:center}
+.case-k{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.case-copy h3{font-weight:300;font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.04em}
+.case-copy h3 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold2);letter-spacing:-.02em}
+.case-copy p{color:var(--mute);margin-top:18px;max-width:38ch}
+.case-facts{margin-top:24px;border-top:1px solid var(--line)}
+.case-facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.case-facts dt{color:var(--dim);letter-spacing:.12em;text-transform:uppercase;font-size:11px}.case-facts dd{color:var(--ink);text-align:right}
+.case-pal{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:20px}.case-pal i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.15)}
+.case-pal span{width:100%;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.case-big,.case-steps figure,.case-ids figure{margin:0;border-radius:16px;overflow:hidden;background:#111114;border:1px solid rgba(255,255,255,.08)}
+.case-big img,.case-steps img,.case-ids img{width:100%;height:auto;display:block}
+.case-big figcaption,.case-ids figcaption{padding:12px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.case-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;align-items:start}
+.case-steps .wide{grid-column:1/-1}
+.case-steps figcaption{padding:14px 16px 16px;font-size:13px;color:var(--mute);line-height:1.5}
+.case-steps figcaption b{display:inline-block;font-weight:500;color:var(--gold);font-size:12px;letter-spacing:.12em;margin-right:8px}
+.case-steps figcaption span{color:var(--ink);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:inline}
+.case-steps figcaption b+span:after{content:"";display:block;height:6px}
+.case-more{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.case-ids{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:900px){.case-hero{grid-template-columns:1fr}.case-steps{grid-template-columns:1fr}.case-ids{grid-template-columns:1fr}}
 .board{margin-top:64px;padding:clamp(16px,2.4vw,30px)}
 .bhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 .bhead b{color:var(--ink);font-weight:500}
@@ -355,11 +388,9 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <div class="cta"><a class="btn solid" href="#start">Get a free Creative Preview ↗</a><a class="btn ghost" href="#engagements">View engagements</a></div>
 <div class="chips"><span>Strategy-led</span><span>AI-assisted</span><span>Campaign-minded</span></div>
 </div>
-<div class="stack" aria-hidden="true">
-<div class="t t1"><img src="img/aurel-macro.jpg" alt=""></div>
-<div class="t t2"><img src="img/tavo-ad.jpg" alt=""></div>
-<div class="t t3"><img src="img/dorsa-bag.jpg" alt=""></div>
-<div class="orb glass"><img src="img/mono.png" alt=""></div>
+<div class="reel" aria-label="Arq8 electrolyte drink, concept campaign">
+<div class="frames"><img src="img/elec-glass.jpg" alt="Arq8 electrolyte drink in a glass, frame 01"><img src="img/elec-proof.jpg" alt="Arq8 campaign frame 02" loading="lazy"><img src="img/elec-mango.jpg" alt="Arq8 lineup with mango and berries, frame 05" loading="lazy"><img src="img/elec-bag.jpg" alt="Arq8 tubes in a tote bag, frame 07" loading="lazy"><img src="img/elec-recovery.jpg" alt="Arq8 recovery day, frame 08" loading="lazy"></div>
+<div class="reel-cap"><span><b>Arq8</b> · electrolyte drink</span><span>Concept campaign · 5 frames</span></div>
 </div></div>
 <div class="scrollcue">SCROLL</div></div>
 
@@ -380,25 +411,64 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <div class="eyebrow rv">02 / Selected work</div><h2 class="rv">Our services, <em>shown</em> — not described.</h2>
 <p class="note rv">Independent concept projects developed to demonstrate our direction, craft and campaign thinking. Most brands shown are fictional; work marked “unofficial concept” uses existing brands and products and is not affiliated with, commissioned or endorsed by them. None of this is client work and none of it makes any claim of commercial results.</p>
 <div class="tabs rv" role="tablist">
-<button class="tab on" data-f="feat">Featured</button><button class="tab" data-f="season">Seasonal &amp; holiday</button><button class="tab" data-f="launch">Launch campaigns</button><button class="tab" data-f="print">Print &amp; sale</button><button class="tab" data-f="social">Social &amp; storefront</button><button class="tab" data-f="edit">Editorial &amp; still life</button></div>
+<button class="tab on" data-f="feat">Featured</button><button class="tab" data-f="season">Seasonal &amp; holiday</button><button class="tab" data-f="launch">Launch campaigns</button><button class="tab" data-f="hook">Hook-led ads</button><button class="tab" data-f="edit">Editorial &amp; still life</button><button class="tab" data-f="print">Print &amp; sale</button><button class="tab" data-f="social">Social &amp; storefront</button></div>
 <div class="masonry" id="mas">
-<figure class="tile" data-c="season feat"><img src="img/rhode-set.jpg" alt="rhode holiday set campaign visual" loading="lazy"><figcaption><b>One direction · holiday launch key visual</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season feat"><img src="img/laneige-holiday.jpg" alt="Laneige holiday campaign grid" loading="lazy"><figcaption><b>Every format · holiday social grid</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season feat"><img src="img/rhode-tree.jpg" alt="rhode holiday tree campaign visual" loading="lazy"><figcaption><b>One direction · gifting hero</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season"><img src="img/rhode-cane.jpg" alt="rhode candy cane holiday visual" loading="lazy"><figcaption><b>Built to iterate · seasonal story</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season"><img src="img/rhode-santa.jpg" alt="rhode holiday still life" loading="lazy"><figcaption><b>Built to iterate · seasonal still life</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season"><img src="img/rhode-car.jpg" alt="rhode holiday car still life" loading="lazy"><figcaption><b>Every format · seasonal story frame</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="season"><img src="img/rhode-scent.jpg" alt="rhode holiday print visual" loading="lazy"><figcaption><b>Every format · holiday print</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season feat"><img src="img/rhode-set.jpg" alt="rhode holiday set key visual" loading="lazy"><figcaption><b>One direction · holiday launch key visual</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="launch feat"><img src="img/aurel-ad.jpg" alt="Aurel serum launch advertisement" loading="lazy"><figcaption><b>One direction · launch advertisement</b><span>Aurel · skincare · concept</span></figcaption></figure>
-<figure class="tile" data-c="print feat"><img src="img/dorsa-know.jpg" alt="Dorsa typographic print advertisement" loading="lazy"><figcaption><b>Every format · typographic print</b><span>Dorsa · leather goods · concept</span></figcaption></figure>
-<figure class="tile" data-c="social feat"><img src="img/nut-phones.jpg" alt="Nutrava social launch mockups" loading="lazy"><figcaption><b>Every format · social mockups</b><span>Nutrava · nutrition · concept</span></figcaption></figure>
-<figure class="tile" data-c="launch feat"><img src="img/mellis-melt.jpg" alt="Mellis lip butter advertisement" loading="lazy"><figcaption><b>One direction · sensory hero ad</b><span>Mellis · lip care · concept</span></figcaption></figure>
-<figure class="tile" data-c="edit feat"><img src="img/tam-lineup.jpg" alt="Tamarisk flavour line-up" loading="lazy"><figcaption><b>One direction · colour-block still life</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
-<figure class="tile" data-c="print feat"><img src="img/vel-sale.jpg" alt="Velmora sale banner" loading="lazy"><figcaption><b>Every format · sale campaign</b><span>Velmora · apparel · concept</span></figcaption></figure>
-<figure class="tile" data-c="social feat"><img src="img/tavo-web.jpg" alt="Tavo storefront banner" loading="lazy"><figcaption><b>Every format · storefront banner</b><span>Tavo · audio tech · concept</span></figcaption></figure>
-<figure class="tile" data-c="edit feat"><img src="img/halcyon-ad.jpg" alt="Halcyon Wick candle advertisement" loading="lazy"><figcaption><b>Built to iterate · lifestyle still life</b><span>Halcyon Wick · home · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit feat"><img src="img/tam-splash.jpg" alt="Tamarisk can in a citrus splash" loading="lazy"><figcaption><b>One direction · high-speed still life</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook feat"><img src="img/elec-glass.jpg" alt="Arq8 electrolyte drink in a glass" loading="lazy"><figcaption><b>Built to stop · hook-led campaign</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="season feat"><img src="img/rhode-tree.jpg" alt="rhode holiday tree visual" loading="lazy"><figcaption><b>One direction · gifting hero</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="edit feat"><img src="img/laneige-choc.jpg" alt="Laneige lip mask with chocolate and ice cream" loading="lazy"><figcaption><b>One direction · indulgent still life</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
-<figure class="tile" data-c="edit"><img src="img/laneige-croissant.jpg" alt="Laneige lip balm on croissants" loading="lazy"><figcaption><b>Built to iterate · appetite still life</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="launch feat"><img src="img/fino-hero.jpg" alt="Fino hair mask hero visual" loading="lazy"><figcaption><b>One direction · product hero</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="hook feat"><img src="img/pulse-ad.jpg" alt="Pulse hydration advertisement" loading="lazy"><figcaption><b>Built to stop · launch ad</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch feat"><img src="img/aurel-macro.jpg" alt="Aurel serum macro" loading="lazy"><figcaption><b>Every format · macro detail</b><span>Aurel · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="season feat"><img src="img/laneige-holiday.jpg" alt="Laneige holiday campaign grid" loading="lazy"><figcaption><b>Every format · holiday social grid</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit feat"><img src="img/lar-burst.jpg" alt="Larder and Lead ingredient burst" loading="lazy"><figcaption><b>One direction · ingredient burst</b><span>Larder &amp; Lead · pet food · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook feat"><img src="img/elec-mango.jpg" alt="Arq8 lineup with mango and berries" loading="lazy"><figcaption><b>Built to iterate · flavour lineup</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-cane.jpg" alt="rhode candy cane visual" loading="lazy"><figcaption><b>Built to iterate · seasonal story</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-santa.jpg" alt="rhode holiday still life" loading="lazy"><figcaption><b>Built to iterate · seasonal still life</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-car.jpg" alt="rhode holiday car still life" loading="lazy"><figcaption><b>Every format · story frame</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-scent.jpg" alt="rhode holiday print visual" loading="lazy"><figcaption><b>Every format · holiday print</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-group.jpg" alt="rhode holiday lineup" loading="lazy"><figcaption><b>Every format · gift-set lineup</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-pocket.jpg" alt="rhode pocket blush gift visual" loading="lazy"><figcaption><b>Built to iterate · gift detail</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-gift.jpg" alt="rhode gift wrap visual" loading="lazy"><figcaption><b>Built to iterate · wrap detail</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/rhode-scene.jpg" alt="rhode holiday scene" loading="lazy"><figcaption><b>Every format · holiday scene</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/fino-hair.jpg" alt="Fino hair mask on hair" loading="lazy"><figcaption><b>Built to iterate · texture story</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/fino-open.jpg" alt="Fino hair mask open jar" loading="lazy"><figcaption><b>Every format · product detail</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/derm-hero.jpg" alt="Derm serum hero" loading="lazy"><figcaption><b>One direction · clean beauty hero</b><span>Derm · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/derm-gel.jpg" alt="Derm serum gel texture" loading="lazy"><figcaption><b>Every format · texture still</b><span>Derm · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/vel-print.jpg" alt="Velmora barrier cream print ad" loading="lazy"><figcaption><b>Every format · print advertisement</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/sf-travel.jpg" alt="Summer Fridays travel still life" loading="lazy"><figcaption><b>Built to iterate · lifestyle still life</b><span>Summer Fridays · skincare · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="launch"><img src="img/pulse-habit.jpg" alt="Pulse make hydration a habit ad" loading="lazy"><figcaption><b>Built to iterate · habit story</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook"><img src="img/elec-proof.jpg" alt="Arq8 the proof frame" loading="lazy"><figcaption><b>Built to stop · proof frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook"><img src="img/elec-recovery.jpg" alt="Arq8 recovery day frame" loading="lazy"><figcaption><b>Built to stop · lifestyle frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook"><img src="img/elec-bag.jpg" alt="Arq8 between things frame" loading="lazy"><figcaption><b>Built to stop · everyday frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook"><img src="img/pulse-story.jpg" alt="Pulse open pour reset story ad" loading="lazy"><figcaption><b>Built to stop · story ad</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="hook"><img src="img/paw-typo.jpg" alt="Pawlier typographic advertisement" loading="lazy"><figcaption><b>Built to stop · typographic print</b><span>Pawlier · pet home · concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/vel-sale.jpg" alt="Velmora sale banner" loading="lazy"><figcaption><b>Every format · sale campaign</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/rhode-sale.jpg" alt="rhode holiday sale visual" loading="lazy"><figcaption><b>Every format · holiday offer</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/rhode-desk.jpg" alt="rhode on sale still life" loading="lazy"><figcaption><b>One direction · sale still life</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/rhode-bf.jpg" alt="rhode Black Friday visual" loading="lazy"><figcaption><b>Built to iterate · Black Friday</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/ver-c5.jpg" alt="Verrane starter box offer" loading="lazy"><figcaption><b>Every format · subscription offer</b><span>Verrane · wellness · concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/ver-ban.jpg" alt="Verrane launch week banner" loading="lazy"><figcaption><b>Every format · web banner</b><span>Verrane · wellness · concept</span></figcaption></figure>
+<figure class="tile" data-c="print"><img src="img/vel-spread.jpg" alt="Velmora magazine spread" loading="lazy"><figcaption><b>One direction · editorial spread</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/paw-carousel.jpg" alt="Pawlier social carousel" loading="lazy"><figcaption><b>Every format · social carousel</b><span>Pawlier · pet home · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/paw-pdp.jpg" alt="Pawlier product page" loading="lazy"><figcaption><b>Every format · product page</b><span>Pawlier · pet home · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/pulse-web.jpg" alt="Pulse storefront banner" loading="lazy"><figcaption><b>Every format · storefront banner</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/nut-phones.jpg" alt="Nutrava social launch mockups" loading="lazy"><figcaption><b>Every format · social launch</b><span>Nutrava · nutrition · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/cookie-ig.jpg" alt="Americana cookies Instagram post" loading="lazy"><figcaption><b>Every format · social post</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/tam-lineup.jpg" alt="Tamarisk flavour line-up" loading="lazy"><figcaption><b>One direction · colour-block still life</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/tam-wide.jpg" alt="Tamarisk wide splash" loading="lazy"><figcaption><b>Every format · wide banner</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/laneige-croissant.jpg" alt="Laneige balm on croissants" loading="lazy"><figcaption><b>Built to iterate · appetite still life</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/laneige-mask.jpg" alt="Laneige lip mask texture" loading="lazy"><figcaption><b>Every format · texture triptych</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/laneige-balm.jpg" alt="Laneige vanilla balm on croissants" loading="lazy"><figcaption><b>Built to iterate · flat lay</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/laneige-smores.jpg" alt="Laneige balm with smores" loading="lazy"><figcaption><b>Built to iterate · dessert still life</b><span>Laneige · lip care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/lar-box.jpg" alt="Larder and Lead delivery box" loading="lazy"><figcaption><b>Every format · lifestyle still life</b><span>Larder &amp; Lead · pet food · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/cookie-type.jpg" alt="Soft cookies typographic poster" loading="lazy"><figcaption><b>One direction · typographic still life</b><span>Soft cookies · bakery · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/cookie-check.jpg" alt="Cookies on a checkerboard" loading="lazy"><figcaption><b>Built to iterate · overhead still life</b><span>Soft cookies · bakery · concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/cookie-brookie.jpg" alt="Chocolate brookie poster" loading="lazy"><figcaption><b>Every format · product poster</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/cookie-pack.jpg" alt="Chocolate brookie pack" loading="lazy"><figcaption><b>Every format · pack shot</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="edit"><img src="img/d-glass.jpg" alt="Halvane serum flat lay" loading="lazy"><figcaption><b>Built to iterate · flat lay</b><span>Halvane · skincare · concept</span></figcaption></figure>
 </div></div></section>
 
 <section id="capabilities"><div class="wrap">
@@ -502,23 +572,32 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <div class="st glass rv"><span class="tag">Day 10</span><div class="n">06</div><h3>Delivery &amp; next round</h3><p>Final files in every format plus a campaign book with the testing plan. Then we read what works and plan the next round.</p><ul><li>Final files + campaign book</li><li>Testing plan</li></ul></div>
 </div>
 
-<div class="board glass rv"><div class="bhead"><span><b>Inside the process</b> · from brief to campaign</span><span>Concept projects · fictional brands</span></div>
-<div class="wins">
-<div class="win"><div class="bar2"><i></i><i></i><i></i><span>01 · Structure</span></div><div class="body"><img class="contain" src="img/ver-diagram.jpg" alt="Layout structure"><div class="panel"><div><span>Grid</span><b>4 × 5</b></div><div><span>Hierarchy</span><b>3 levels</b></div><div><span>Formats</span><b>9</b></div></div></div></div>
-<div class="win"><div class="bar2"><i></i><i></i><i></i><span>02 · Look development</span></div><div class="body"><img class="contain" src="img/pulse-id.jpg" alt="Identity system"><div class="panel"><div><span>Palette</span><b>5 tones</b></div><div><span>Light</span><b>Soft key</b></div><div><span>Texture</span><b>Matte</b></div></div></div></div>
-<div class="win"><div class="bar2"><i></i><i></i><i></i><span>03 · Composite &amp; layout</span></div><div class="body"><img src="img/ps-crop.jpg" alt="Composite and layout"><div class="panel"><div><span>Colours</span><b>5</b></div><div><span>Type</span><b>2 families</b></div><div><span>Export</span><b>4 ratios</b></div></div></div></div>
+<div class="case rv">
+<div class="case-head"><span><b>Inside a brand build</b> · from blank brief to full system</span><span>Concept project · fictional brand</span></div>
+<div class="case-hero">
+<div class="case-copy">
+<small class="case-k">Case study</small>
+<h3>Pulse <em>Daily Hydration</em></h3>
+<p>One brand built end to end: positioning, identity, packaging, campaign and storefront, every touchpoint under a single art direction.</p>
+<dl class="case-facts"><div><dt>Scope</dt><dd>Strategy · identity · packaging · campaign · web</dd></div><div><dt>Output</dt><dd>30 assets · 9 formats</dd></div><div><dt>Timeline</dt><dd>10 days</dd></div></dl>
+<div class="case-pal"><i style="background:#0037FF"></i><i style="background:#0A1E7A"></i><i style="background:#C0C4CC"></i><i style="background:#F6F7F9"></i><i style="background:#6E9BFF"></i><span>Cobalt · Navy · Aluminium · Mineral · Signal</span></div>
 </div>
-<div class="flow">
-<div class="fl"><div class="im wire"><img class="clay" src="img/hal-flat.jpg" alt=""></div><p><b>01</b>Brief &amp; structure</p></div>
-<div class="fl"><div class="im"><img src="img/vel-print.jpg" alt=""></div><p><b>02</b>Master imagery</p></div>
-<div class="fl"><div class="im"><img src="img/ver-c3.jpg" alt=""></div><p><b>03</b>Layout &amp; type</p></div>
-<div class="fl"><div class="im"><img src="img/ver-c5.jpg" alt=""></div><p><b>04</b>Final campaign</p></div>
+<figure class="case-big"><img src="img/pulse-system.jpg" alt="Pulse brand identity system: logo, typography, palette and packaging" loading="lazy"><figcaption>Identity system · wordmark, type, palette, packaging</figcaption></figure>
 </div>
-<div class="row2">
-<div class="sub"><h4>Render outputs</h4><small>Details cropped from final assets</small><div class="outs"><img src="img/d-gel.jpg" alt=""><img src="img/d-swirl.jpg" alt=""><img src="img/d-burst.jpg" alt=""><img src="img/d-splash.jpg" alt=""></div></div>
-<div class="sub"><h4>Palettes &amp; social formats</h4><small>Colour codes, one direction per brand, every ratio</small>
-<div class="pg"><div class="pal"><div><i style="background:#0B0B0D"></i><em>0B0B0D</em></div><div><i style="background:#3A3733"></i><em>3A3733</em></div><div><i style="background:#BDAE94"></i><em>BDAE94</em></div><div><i style="background:#EDE7DD"></i><em>EDE7DD</em></div><div><i style="background:#8A8378"></i><em>8A8378</em></div></div><div class="pal"><div><i style="background:#F2F3F4"></i><em>F2F3F4</em></div><div><i style="background:#C9CCD0"></i><em>C9CCD0</em></div><div><i style="background:#8E949B"></i><em>8E949B</em></div><div><i style="background:#3C4046"></i><em>3C4046</em></div><div><i style="background:#111111"></i><em>111111</em></div></div><div class="pal"><div><i style="background:#0037FF"></i><em>0037FF</em></div><div><i style="background:#0A1E7A"></i><em>0A1E7A</em></div><div><i style="background:#C0C4CC"></i><em>C0C4CC</em></div><div><i style="background:#F6F7F9"></i><em>F6F7F9</em></div><div><i style="background:#6E9BFF"></i><em>6E9BFF</em></div></div><div class="pal"><div><i style="background:#12403B"></i><em>12403B</em></div><div><i style="background:#E8643C"></i><em>E8643C</em></div><div><i style="background:#F3EBD3"></i><em>F3EBD3</em></div><div><i style="background:#CFE3D6"></i><em>CFE3D6</em></div><div><i style="background:#0B0B0D"></i><em>0B0B0D</em></div></div><div class="pal"><div><i style="background:#F2A33A"></i><em>F2A33A</em></div><div><i style="background:#D8452B"></i><em>D8452B</em></div><div><i style="background:#F7E7C6"></i><em>F7E7C6</em></div><div><i style="background:#2E6B4F"></i><em>2E6B4F</em></div><div><i style="background:#1B1B1B"></i><em>1B1B1B</em></div></div><div class="pal"><div><i style="background:#E4B7A0"></i><em>E4B7A0</em></div><div><i style="background:#B26B55"></i><em>B26B55</em></div><div><i style="background:#F1E3D8"></i><em>F1E3D8</em></div><div><i style="background:#6B4A3F"></i><em>6B4A3F</em></div><div><i style="background:#2A1F1B"></i><em>2A1F1B</em></div></div></div><div class="fmt"><div><img src="img/tam-splash.jpg" alt="" style="width:38px;height:68px"><span>9:16</span></div><div><img src="img/tam-splash.jpg" alt="" style="width:54px;height:68px"><span>4:5</span></div><div><img src="img/vel-sale.jpg" alt="" style="width:68px;height:68px"><span>1:1</span></div><div><img src="img/paw-pdp.jpg" alt="" style="width:120px;height:68px"><span>16:9</span></div><div><img src="img/paw-carousel.jpg" alt="" style="width:160px;height:68px"><span>Banner</span></div></div></div>
+<div class="case-steps">
+<figure><img src="img/pulse-ad.jpg" alt="Pulse launch advertisement" loading="lazy"><figcaption><b>01</b><span>Positioning</span>One promise, set before any image: hydration without the noise.</figcaption></figure>
+<figure><img src="img/pulse-story.jpg" alt="Pulse story advertisement" loading="lazy"><figcaption><b>02</b><span>Campaign</span>A hero ad and a story cut built from the same direction.</figcaption></figure>
+<figure><img src="img/pulse-habit.jpg" alt="Pulse always-on advertisement" loading="lazy"><figcaption><b>03</b><span>Always-on</span>Lifestyle frames that keep the message running after launch.</figcaption></figure>
+<figure class="wide"><img src="img/pulse-web.jpg" alt="Pulse storefront banner" loading="lazy"><figcaption><b>04</b><span>Storefront</span>The same system carried to the homepage and product pages.</figcaption></figure>
+</div>
+<div class="case-more"><div class="case-head"><span><b>More identity systems</b></span><span>Concept projects · fictional brands</span></div>
+<div class="case-ids">
+<figure><img src="img/tavo-id.jpg" alt="Tavo audio identity system" loading="lazy"><figcaption>Tavo · audio tech</figcaption></figure>
+<figure><img src="img/mellis-id.jpg" alt="Mellis lip care identity system" loading="lazy"><figcaption>Mellis · lip care</figcaption></figure>
+<figure><img src="img/dorsa-id.jpg" alt="Dorsa leather goods identity system" loading="lazy"><figcaption>Dorsa · leather goods</figcaption></figure>
+<figure><img src="img/halcyon-id.jpg" alt="Halcyon Wick candle identity system" loading="lazy"><figcaption>Halcyon Wick · home fragrance</figcaption></figure>
 </div></div>
+</div>
 </div></section>
 
 <section id="method"><div class="wrap">
