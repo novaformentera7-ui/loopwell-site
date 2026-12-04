@@ -218,8 +218,8 @@ header.top.sc{background:rgba(11,11,13,.66);backdrop-filter:blur(16px);-webkit-b
 .case-steps figcaption span{color:var(--ink);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:inline}
 .case-steps figcaption b+span:after{content:"";display:block;height:6px}
 .case-more{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
-.case-ids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:900px){.case-hero{grid-template-columns:1fr}.case-steps{grid-template-columns:repeat(2,1fr)}.case-ids{grid-template-columns:repeat(2,1fr)}}
+.case-ids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}.case-ids.case-boards{grid-template-columns:repeat(2,1fr);margin-bottom:16px}
+@media(max-width:900px){.case-hero{grid-template-columns:1fr}.case-steps{grid-template-columns:repeat(2,1fr)}.case-ids{grid-template-columns:repeat(2,1fr)}.case-ids.case-boards{grid-template-columns:1fr}}
 .board{margin-top:64px;padding:clamp(16px,2.4vw,30px)}
 .bhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 .bhead b{color:var(--ink);font-weight:500}
@@ -388,9 +388,9 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <div class="cta"><a class="btn solid" href="#start">Get a free Creative Preview ↗</a><a class="btn ghost" href="#engagements">View engagements</a></div>
 <div class="chips"><span>Strategy-led</span><span>AI-assisted</span><span>Campaign-minded</span></div>
 </div>
-<div class="reel" aria-label="Sol de Janeiro holiday miniature world, unofficial concept campaign">
-<div class="frames"><img src="img/sdj-ski.jpg" alt="Sol de Janeiro Bum Bum Cream as a ski slope with miniature skiers, frame 01"><img src="img/sdj-ice.jpg" alt="Sol de Janeiro mist frozen in an ice block, frame 02" loading="lazy"><img src="img/sdj-sleigh.jpg" alt="Sol de Janeiro mist on a miniature sleigh, frame 03" loading="lazy"><img src="img/sdj-bath.jpg" alt="Sol de Janeiro jar as a hot tub in the snow, frame 04" loading="lazy"><img src="img/sdj-slope.jpg" alt="Sol de Janeiro cream texture with skiers, frame 05" loading="lazy"></div>
-<div class="reel-cap"><span><b>Sol de Janeiro</b> · holiday miniature world</span><span>Unofficial concept · 5 frames</span></div>
+<div class="reel" aria-label="Arq8 electrolyte drink, concept campaign">
+<div class="frames"><img src="img/elec-glass.jpg" alt="Arq8 electrolyte drink in a glass, frame 01"><img src="img/elec-proof.jpg" alt="Arq8 campaign frame 02" loading="lazy"><img src="img/elec-mango.jpg" alt="Arq8 lineup with mango and berries, frame 05" loading="lazy"><img src="img/elec-bag.jpg" alt="Arq8 tubes in a tote bag, frame 07" loading="lazy"><img src="img/elec-recovery.jpg" alt="Arq8 recovery day, frame 08" loading="lazy"></div>
+<div class="reel-cap"><span><b>Arq8</b> · electrolyte drink</span><span>Concept campaign · 5 frames</span></div>
 </div></div>
 <div class="scrollcue">SCROLL</div></div>
 
@@ -409,19 +409,22 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 
 <section id="work"><div class="wrap">
 <div class="eyebrow rv">02 / Selected work</div><h2 class="rv">Our services, <em>shown</em> — not described.</h2>
-<p class="note rv">Independent concept projects developed to demonstrate our direction, craft and campaign thinking. The brands and products shown are existing ones, used as unofficial concepts: this work is not affiliated with, commissioned or endorsed by them. None of it is client work and none of it makes any claim of commercial results.</p>
+<p class="note rv">Independent concept projects developed to demonstrate our direction, craft and campaign thinking. Work marked &ldquo;unofficial concept&rdquo; uses existing brands and products and is not affiliated with, commissioned or endorsed by them; work marked &ldquo;concept&rdquo; is for fictional brands. None of it is client work and none of it makes any claim of commercial results.</p>
 <div class="tabs rv" role="tablist">
-<button class="tab on" data-f="feat">Featured</button><button class="tab" data-f="beauty">Beauty &amp; skincare</button><button class="tab" data-f="scent">Fragrance &amp; home</button><button class="tab" data-f="food">Food &amp; drink</button><button class="tab" data-f="tech">Tech &amp; lifestyle</button><button class="tab" data-f="season">Holiday &amp; sale</button></div>
+<button class="tab on" data-f="feat">Featured</button><button class="tab" data-f="beauty">Beauty &amp; skincare</button><button class="tab" data-f="scent">Fragrance &amp; home</button><button class="tab" data-f="food">Food &amp; drink</button><button class="tab" data-f="tech">Tech &amp; lifestyle</button><button class="tab" data-f="season">Holiday &amp; sale</button><button class="tab" data-f="social">Social &amp; storefront</button></div>
 <div class="masonry" id="mas">
 <figure class="tile" data-c="season feat"><img src="img/sdj-ski.jpg" alt="Sol de Janeiro Bum Bum Cream as a ski slope with miniature skiers" loading="lazy"><figcaption><b>Miniature world · holiday hero</b><span>Sol de Janeiro · body care · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="scent feat"><img src="img/dip-figuier.jpg" alt="Diptyque Figuier candle with fresh figs" loading="lazy"><figcaption><b>Still life · ingredient story</b><span>Diptyque · home fragrance · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="scent feat"><img src="img/byr-water.jpg" alt="Byredo Gypsy Water on a rock in water" loading="lazy"><figcaption><b>Still life · water</b><span>Byredo · fragrance · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="food feat"><img src="img/tam-splash.jpg" alt="Tamarisk blood orange soda splash" loading="lazy"><figcaption><b>Still life · high-speed splash</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
 <figure class="tile" data-c="scent feat"><img src="img/tf-glass.jpg" alt="Tom Ford Lost Cherry in a cocktail glass" loading="lazy"><figcaption><b>Still life · cocktail</b><span>Tom Ford · fragrance · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="food feat"><img src="img/abs-plate.jpg" alt="Absolut Vodka on a dinner plate" loading="lazy"><figcaption><b>Still life · dinner</b><span>Absolut · spirits · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="tech feat"><img src="img/beats-touch.jpg" alt="Hand touching Beats earbuds case" loading="lazy"><figcaption><b>Still life · light</b><span>Beats · audio · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty feat"><img src="img/aurel-ad.jpg" alt="Aurel serum launch advertisement" loading="lazy"><figcaption><b>Launch · print advertisement</b><span>Aurel · skincare · concept</span></figcaption></figure>
 <figure class="tile" data-c="beauty feat"><img src="img/ord-drip.jpg" alt="The Ordinary toner with dripping liquid" loading="lazy"><figcaption><b>Still life · texture</b><span>The Ordinary · skincare · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="season feat"><img src="img/rhode-set.jpg" alt="rhode holiday set key visual" loading="lazy"><figcaption><b>Holiday · launch key visual</b><span>rhode · lip &amp; cheek · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="beauty feat"><img src="img/ss-gloves.jpg" alt="Salt and Stone SPF stick between boxing gloves" loading="lazy"><figcaption><b>Hook · concept still</b><span>Salt &amp; Stone · sun care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="food feat"><img src="img/elec-glass.jpg" alt="Arq8 electrolyte drink in a glass" loading="lazy"><figcaption><b>Hook · campaign frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
 <figure class="tile" data-c="food feat"><img src="img/olipop-berry.jpg" alt="Olipop Blackberry Vanilla cans with berries" loading="lazy"><figcaption><b>Still life · splash</b><span>Olipop · soda · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="tech feat"><img src="img/rimowa-esc.jpg" alt="Rimowa suitcase on an escalator" loading="lazy"><figcaption><b>Campaign · architecture</b><span>Rimowa · luggage · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="beauty feat"><img src="img/dior-face.jpg" alt="Model with Dior Lip Maximizer" loading="lazy"><figcaption><b>Campaign · beauty close-up</b><span>Dior · makeup · unofficial concept</span></figcaption></figure>
@@ -556,6 +559,34 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <figure class="tile" data-c="beauty"><img src="img/fino-hero.jpg" alt="Fino hair mask hero visual" loading="lazy"><figcaption><b>Still life · product hero</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="beauty"><img src="img/fino-hair.jpg" alt="Fino hair mask on hair" loading="lazy"><figcaption><b>Still life · texture story</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
 <figure class="tile" data-c="beauty"><img src="img/fino-open.jpg" alt="Fino hair mask open jar" loading="lazy"><figcaption><b>Still life · product detail</b><span>Fino · hair care · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/elec-mango.jpg" alt="Arq8 lineup with mango and berries" loading="lazy"><figcaption><b>Hook · flavour lineup</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/elec-proof.jpg" alt="Arq8 proof frame" loading="lazy"><figcaption><b>Hook · proof frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/elec-recovery.jpg" alt="Arq8 recovery day frame" loading="lazy"><figcaption><b>Hook · lifestyle frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/elec-bag.jpg" alt="Arq8 tubes in a tote bag" loading="lazy"><figcaption><b>Hook · everyday frame</b><span>Arq8 · electrolyte drink · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/pulse-ad.jpg" alt="Pulse daily hydration launch ad" loading="lazy"><figcaption><b>Launch · hero ad</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/pulse-story.jpg" alt="Pulse can pouring into a glass" loading="lazy"><figcaption><b>Hook · story ad</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/tam-lineup.jpg" alt="Tamarisk soda lineup" loading="lazy"><figcaption><b>Still life · colour block</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/tam-wide.jpg" alt="Tamarisk wide web banner" loading="lazy"><figcaption><b>Still life · wide banner</b><span>Tamarisk · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/lar-burst.jpg" alt="Larder and Lead pet food ingredient burst" loading="lazy"><figcaption><b>Still life · ingredient burst</b><span>Larder &amp; Lead · pet food · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/lar-box.jpg" alt="Larder and Lead lifestyle still life" loading="lazy"><figcaption><b>Still life · lifestyle</b><span>Larder &amp; Lead · pet food · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/cookie-type.jpg" alt="Soft cookies typographic poster" loading="lazy"><figcaption><b>Still life · typographic poster</b><span>Soft cookies · bakery · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/cookie-check.jpg" alt="Cookies on a checkerboard" loading="lazy"><figcaption><b>Still life · overhead</b><span>Soft cookies · bakery · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/cookie-bite.jpg" alt="Cookie with a bite on a checkerboard" loading="lazy"><figcaption><b>Still life · close-up</b><span>Soft cookies · bakery · concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/cookie-pack.jpg" alt="Americana chocolate brookie pack shot" loading="lazy"><figcaption><b>Still life · pack shot</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="food"><img src="img/cookie-brookie.jpg" alt="Americana chocolate brookie poster" loading="lazy"><figcaption><b>Still life · product poster</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty"><img src="img/vel-print.jpg" alt="Velmora barrier cream print ad" loading="lazy"><figcaption><b>Launch · print advertisement</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty"><img src="img/vel-spread.jpg" alt="Velmora editorial magazine spread" loading="lazy"><figcaption><b>Editorial · magazine spread</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty"><img src="img/derm-gel.jpg" alt="Derm 01 serum with gel texture" loading="lazy"><figcaption><b>Still life · texture</b><span>Derm · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty"><img src="img/hal-flat.jpg" alt="Halvane serum overhead flat lay" loading="lazy"><figcaption><b>Still life · flat lay</b><span>Halvane · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="beauty"><img src="img/sf-travel.jpg" alt="Summer Fridays balm on a suitcase" loading="lazy"><figcaption><b>Lifestyle · travel</b><span>Summer Fridays · skincare · unofficial concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/vel-sale.jpg" alt="Velmora 40 percent off sale banner" loading="lazy"><figcaption><b>Sale · campaign banner</b><span>Velmora · skincare · concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/ver-c5.jpg" alt="Verrane starter box offer" loading="lazy"><figcaption><b>Sale · subscription offer</b><span>Verrane · wellness · concept</span></figcaption></figure>
+<figure class="tile" data-c="season"><img src="img/ver-ban.jpg" alt="Verrane 20 percent off web banner" loading="lazy"><figcaption><b>Sale · web banner</b><span>Verrane · wellness · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/paw-pdp.jpg" alt="Pawlier product page on laptop and phone" loading="lazy"><figcaption><b>Storefront · product page</b><span>Pawlier · pet home · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/paw-carousel.jpg" alt="Pawlier social carousel" loading="lazy"><figcaption><b>Social · carousel</b><span>Pawlier · pet home · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/nut-phones.jpg" alt="Nutrava social launch on two phones" loading="lazy"><figcaption><b>Social · launch posts</b><span>Nutrava · nutrition · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/pulse-web.jpg" alt="Pulse storefront banner" loading="lazy"><figcaption><b>Storefront · web banner</b><span>Pulse · beverage · concept</span></figcaption></figure>
+<figure class="tile" data-c="social"><img src="img/cookie-ig.jpg" alt="Americana cookies Instagram post" loading="lazy"><figcaption><b>Social · feed post</b><span>Americana · bakery · unofficial concept</span></figcaption></figure>
 </div></div></section>
 
 <section id="capabilities"><div class="wrap">
@@ -677,7 +708,11 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 <figure><img src="img/aesop-shelf.jpg" alt="Aesop cleanser on a bathroom shelf" loading="lazy"><figcaption><b>03</b><span>Lifestyle</span>The product where it lives, for always-on social and email.</figcaption></figure>
 <figure><img src="img/aesop-towel.jpg" alt="Aesop bottles held in a towel" loading="lazy"><figcaption><b>04</b><span>Detail</span>Close crops for product pages, retargeting and story frames.</figcaption></figure>
 </div>
-<div class="case-more"><div class="case-head"><span><b>More brand systems</b></span><span>Unofficial concepts · existing brands</span></div>
+<div class="case-more"><div class="case-head"><span><b>More brand systems</b></span><span>Concepts &amp; unofficial concepts</span></div>
+<div class="case-ids case-boards">
+<figure><img src="img/pulse-id.jpg" alt="Pulse daily hydration identity board" loading="lazy"><figcaption>Pulse · identity system · concept</figcaption></figure>
+<figure><img src="img/tavo-id.jpg" alt="Tavo Pods One identity board" loading="lazy"><figcaption>Tavo · identity system · concept</figcaption></figure>
+</div>
 <div class="case-ids">
 <figure><img src="img/oakley-kit.jpg" alt="Oakley Meta brand kit concept: product, palette, typography and visual world" loading="lazy"><figcaption>Oakley Meta · brand kit</figcaption></figure>
 <figure><img src="img/twc-field.jpg" alt="Third Wave Coffee logo in a crop field" loading="lazy"><figcaption>Third Wave Coffee · brand stunt</figcaption></figure>
